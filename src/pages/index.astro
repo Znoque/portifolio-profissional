@@ -1,16 +1,272 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+const profile = {
+	name: "Enoque Teixeira Barbosa",
+	role: "Desenvolvedor de Software Java & Sistemas Corporativos",
+	tagline:
+		"Mais de 3 anos construindo APIs robustas, integrações fiscais (SEFAZ), gateways de pagamento e rotinas assíncronas críticas com ecossistema Spring e bancos relacionais.",
+	email: "contato@znoque.com.br",
+	linkedin: "https://www.linkedin.com/in/enoque-teixeira-barbosa/",
+	gitlab: "https://gitlab.com/Znoque",
+	github: "https://github.com/znoque",
+};
+
+const stack = [
+	{
+		category: "Backend & Integrações",
+		items: [
+			"Java",
+			"Spring Boot",
+			"Spring Security",
+			"Hibernate / JPA",
+			"REST & SOAP",
+			"JobRunr",
+			"PHP",
+		],
+	},
+	{
+		category: "Dados & Infraestrutura",
+		items: [
+			"PostgreSQL",
+			"MariaDB",
+			"Docker",
+			"Linux",
+			"Git / GitLab",
+			"XML / SEFAZ",
+		],
+	},
+	{
+		category: "Frontend & Qualidade",
+		items: [
+			"JSF / PrimeFaces",
+			"Angular",
+			"Flutter",
+			"JUnit & Mockito",
+			"JaCoCo",
+			"Selenium",
+		],
+	},
+];
+
+// Projetos reais que você vai hospedar nos subdomínios de znoque.com.br
+const productionProjects = [
+	{
+		title: "API de Integração & Automação",
+		description:
+			"Serviço backend hospedado em subdomínio próprio para processamento assíncrono de rotinas, filas agendadas e comunicação entre sistemas.",
+		url: "https://api.znoque.com.br",
+		tags: ["Java", "Spring Boot", "JobRunr", "PostgreSQL", "Docker"],
+		badge: "Em Breve",
+	},
+	{
+		title: "Sistema de Gestão Corporativa",
+		description:
+			"Aplicação web completa em subdomínio dedicado com autenticação, controle de acesso e modelagem relacional otimizada.",
+		url: "https://app.znoque.com.br",
+		tags: ["Spring Security", "REST API", "MariaDB", "Linux"],
+		badge: "Em Breve",
+	},
+];
+
+// Repositórios públicos no GitLab / GitHub
+const codeProjects = [
+	{
+		title: "Repositórios & Estudos no GitLab",
+		description:
+			"Projetos públicos, laboratórios de arquitetura Spring, automações e testes automatizados versionados no GitLab.",
+		url: "https://gitlab.com/Znoque",
+		tags: ["Java", "Spring Boot", "JUnit", "Docker"],
+	},
+	{
+		title: "Perfil GitHub",
+		description:
+			"Espaço reservado para utilitários open-source, scripts de ambiente Linux e provas de conceito.",
+		url: "https://github.com/znoque",
+		tags: ["Git", "Linux", "CLI"],
+	},
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+	title={`${profile.name} — ${profile.role}`}
+	description={profile.tagline}
+>
+	<!-- Cabeçalho / Hero -->
+	<header class="mb-16">
+		<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-400 mb-6">
+			<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+			Vitória da Conquista, BA · Disponível para projetos e oportunidades
+		</div>
+
+		<h1 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-100 mb-3">
+			{profile.name}
+		</h1>
+		<p class="text-lg text-emerald-400 font-medium mb-4">{profile.role}</p>
+		<p class="text-zinc-400 leading-relaxed max-w-2xl mb-8">
+			{profile.tagline}
+		</p>
+
+		<!-- Links de Ação -->
+		<div class="flex flex-wrap items-center gap-3">
+			<a
+				href={profile.linkedin}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="px-4 py-2 rounded-lg bg-zinc-100 text-zinc-950 font-medium text-sm hover:bg-white transition"
+			>
+				LinkedIn
+			</a>
+
+			<a
+				href={profile.gitlab}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="px-4 py-2 rounded-lg bg-zinc-900 text-zinc-200 border border-zinc-800 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800 transition"
+			>
+				GitLab
+			</a>
+
+			<a
+				href={profile.github}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="px-4 py-2 rounded-lg bg-zinc-900 text-zinc-200 border border-zinc-800 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800 transition"
+			>
+				GitHub
+			</a>
+
+			<button
+				id="copy-email-btn"
+				data-email={profile.email}
+				class="px-4 py-2 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-800 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800 transition cursor-pointer"
+			>
+				Copiar E-mail
+			</button>
+
+			<a
+				href="/public/curriculo-enoque.pdf"
+				target="_blank"
+				class="px-4 py-2 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-800 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800 transition"
+			>
+				Currículo PDF
+			</a>
+
+		</div>
+	</header>
+
+	<main class="space-y-16">
+		<!-- Sobre Mim -->
+		<section>
+			<h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 mb-4">
+				Sobre
+			</h2>
+			<div class="space-y-4 text-zinc-300 leading-relaxed text-sm md:text-base">
+				<p>
+					Sou Bacharel em Sistemas de Informação e pós-graduando em
+					Segurança da Informação, com atuação consolidada no
+					desenvolvimento, manutenção e evolução de sistemas
+					corporativos de missão crítica.
+				</p>
+				<p>
+					No dia a dia, trabalho diretamente com o ecossistema
+					Java/Spring construindo integrações financeiras com gateways
+					de pagamento, comunicação fiscal eletrônica junto à SEFAZ,
+					processamento assíncrono com JobRunr e otimização de bancos
+					de dados PostgreSQL e MariaDB — sempre apoiado por testes
+					automatizados (JUnit, Mockito, JaCoCo e Selenium) para
+					garantir confiabilidade em produção.
+				</p>
+			</div>
+		</section>
+
+		<!-- Stack Técnica -->
+		<section>
+			<h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 mb-5">
+				Stack & Ferramentas
+			</h2>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+				{stack.map((group) => (
+					<div class="p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/30">
+						<h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-3">
+							{group.category}
+						</h3>
+						<div class="flex flex-wrap gap-1.5">
+							{group.items.map((item) => (
+								<span class="text-xs px-2 py-1 rounded bg-zinc-800/80 text-zinc-300 border border-zinc-700/50">
+									{item}
+								</span>
+							))}
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<!-- Projetos em Produção (Subdomínios) -->
+		<section>
+			<div class="flex items-center justify-between mb-5">
+				<h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500">
+					Projetos & Aplicações
+				</h2>
+				<span class="text-xs text-zinc-500">
+					Subdomínios znoque.com.br
+				</span>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+				{productionProjects.map((project) => (
+					<ProjectCard {...project} />
+				))}
+			</div>
+		</section>
+
+		<!-- Código Aberto & Repositórios -->
+		<section>
+			<div class="flex items-center justify-between mb-5">
+				<h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500">
+					Código & Repositórios
+				</h2>
+				<a
+					href={profile.gitlab}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-xs text-zinc-400 hover:text-emerald-400 transition"
+				>
+					Acessar GitLab →
+				</a>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+				{codeProjects.map((project) => (
+					<ProjectCard {...project} />
+				))}
+			</div>
+		</section>
+	</main>
+
+	<!-- Rodapé -->
+	<footer class="mt-20 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+		<p>
+			© {new Date().getFullYear()} {profile.name}
+		</p>
+		<p>{profile.email}</p>
+	</footer>
+</Layout>
+
+<script>
+	const btn = document.getElementById("copy-email-btn");
+	btn?.addEventListener("click", async () => {
+		const email = btn.getAttribute("data-email");
+		if (!email) return;
+		await navigator.clipboard.writeText(email);
+		const originalText = btn.textContent;
+		btn.textContent = "E-mail copiado!";
+		btn.classList.add("border-emerald-500/50", "text-emerald-400");
+		setTimeout(() => {
+			btn.textContent = originalText;
+			btn.classList.remove("border-emerald-500/50", "text-emerald-400");
+		}, 2000);
+	});
+</script>
