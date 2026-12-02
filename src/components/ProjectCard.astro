@@ -7,13 +7,16 @@ interface TechItem {
 interface Props {
   title: string;
   description?: string;
-  url: string;
+  url?: string;
   tags: (string | TechItem)[];
   badge?: string;
   loading?: boolean;
 }
 
 const { title, description, url, tags, badge, loading = false } = Astro.props;
+
+const hasExternalUrl = Boolean(url && url.startsWith("http"));
+const Tag = hasExternalUrl ? "a" : "article";
 
 const normalizedBadge = badge?.toLowerCase() ?? "";
 const isUpcoming = normalizedBadge.includes("breve");
@@ -36,19 +39,21 @@ const hoverBorderClass = isUpcoming
     : "hover:border-emerald-500/40 dark:hover:border-emerald-500/35 focus-visible:border-emerald-500/50";
 ---
 
-<a
-  href={url}
-  target="_blank"
-  rel="noopener noreferrer"
+<Tag
+  {...(hasExternalUrl
+    ? { href: url, target: "_blank", rel: "noopener noreferrer" }
+    : {})}
   class={`group flex flex-col justify-between p-5 rounded-xl border border-stone-200/90 dark:border-zinc-800/80 bg-[#FFFDF9] dark:bg-zinc-900/40 hover:bg-[#FFFDF9] dark:hover:bg-zinc-900/90 ${hoverBorderClass} hover:scale-[1.018] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5 dark:hover:shadow-black/40 focus-visible:outline-none focus-visible:scale-[1.018] transform-gpu transition-all duration-300 ease-out shadow-2xs dark:shadow-none`}
 >
   <div>
     <div class="flex items-start justify-between gap-4 mb-3">
       <h3 class="text-base font-semibold text-stone-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-2">
         {title}
-        <span class="text-stone-400 dark:text-zinc-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm">
-          ↗
-        </span>
+        {hasExternalUrl && (
+          <span class="text-stone-400 dark:text-zinc-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm">
+            ↗
+          </span>
+        )}
       </h3>
 
       {badge && (
@@ -110,4 +115,4 @@ const hoverBorderClass = isUpcoming
       );
     })}
   </div>
-</a>
+</Tag>

@@ -36,13 +36,12 @@ const profile = {
 	name: "Enoque Teixeira Barbosa",
 	role: "Desenvolvedor de Software Java & Sistemas Corporativos",
 	tagline:
-		"Mais de 4 anos construindo APIs robustas, integrações fiscais (SEFAZ), gateways de pagamento e rotinas assíncronas críticas com ecossistema Spring e bancos relacionais.",
+		"Mais de 4 anos projetando e sustentando APIs robustas, integrações fiscais e financeiras críticas e rotinas assíncronas de alta confiabilidade com ecossistema Spring.",
 	email: "contato@znoque.com.br",
 	linkedin: "https://www.linkedin.com/in/enoque-teixeira-barbosa/",
 	gitlab: "https://gitlab.com/Znoque",
-	github: "https://github.com/znoque",
-	// Se quiser exibir sua foto no cabeçalho, salve em public/avatar.jpg e mude para "/avatar.jpg"
-	avatarUrl: "",
+	github: "https://github.com/Znoque",
+	avatarUrl: "/avatar.jpg",
 };
 
 const stack = [
@@ -51,11 +50,10 @@ const stack = [
 		items: [
 			{ name: "Java", icon: devicon("java") },
 			{ name: "Spring Boot", icon: devicon("spring") },
-			{ name: "Spring Security", icon: devicon("spring") },
 			{ name: "Hibernate / JPA", icon: devicon("hibernate") },
-			{ name: "PHP", icon: devicon("php") },
 			{ name: "Node.js", icon: devicon("nodejs") },
 			{ name: "REST & SOAP", icon: customIcons.api },
+			{ name: "Swagger / OpenAPI", icon: devicon("swagger") },
 			{ name: "JobRunr", icon: customIcons.job },
 		],
 	},
@@ -67,8 +65,7 @@ const stack = [
 			{ name: "Docker", icon: devicon("docker") },
 			{ name: "Linux", icon: devicon("linux") },
 			{ name: "Git", icon: devicon("git") },
-			{ name: "GitLab", icon: devicon("gitlab") },
-			{ name: "GitHub", icon: devicon("github"), invertDark: true },
+			{ name: "Cloudflare", icon: devicon("cloudflare") },
 			{ name: "XML / SEFAZ", icon: customIcons.xml },
 		],
 	},
@@ -90,7 +87,6 @@ const stack = [
 const productionProjects = [
 	{
 		title: "Recompra",
-		url: "https://recompra.znoque.com.br",
 		tags: [
 			{ name: "Java", icon: devicon("java") },
 			{ name: "Spring Boot", icon: devicon("spring") },
@@ -103,7 +99,6 @@ const productionProjects = [
 	},
 	{
 		title: "Marcador",
-		url: "#projetos",
 		tags: [
 			{ name: "Java", icon: devicon("java") },
 			{ name: "Spring Boot", icon: devicon("spring") },
@@ -113,7 +108,6 @@ const productionProjects = [
 	},
 	{
 		title: "Acervo",
-		url: "#projetos",
 		tags: [
 			{ name: "Java", icon: devicon("java") },
 			{ name: "Spring Boot", icon: devicon("spring") },
@@ -128,25 +122,27 @@ const productionProjects = [
 // Repositórios públicos no GitLab / GitHub
 const codeProjects = [
 	{
-		title: "Repositórios & Estudos no GitLab",
+		title: "Ecossistema & Estudos no GitLab",
 		description:
-			"Projetos públicos, laboratórios de arquitetura Spring, automações e testes automatizados versionados no GitLab.",
-		url: "https://gitlab.com/Znoque",
+			"Base principal de versionamento com laboratórios de arquitetura Java/Spring, testes automatizados (JUnit, Mockito), scripts SQL e provas de conceito.",
+		url: "https://gitlab.com/users/Znoque/projects",
 		tags: [
 			{ name: "Java", icon: devicon("java") },
 			{ name: "Spring Boot", icon: devicon("spring") },
 			{ name: "JUnit", icon: devicon("junit") },
-			{ name: "Docker", icon: devicon("docker") },
+			{ name: "PostgreSQL", icon: devicon("postgresql") },
 		],
 	},
 	{
-		title: "Perfil GitHub",
+		title: "Open Source & Portfólio no GitHub",
 		description:
-			"Espaço reservado para utilitários open-source, scripts de ambiente Linux e provas de conceito.",
-		url: "https://github.com/znoque",
+			"Código-fonte deste portfólio em Astro, utilitários para ambiente Linux/Docker e futuros componentes públicos compartilhados com a comunidade.",
+		url: "https://github.com/Znoque?tab=repositories",
 		tags: [
 			{ name: "Git", icon: devicon("git") },
+			{ name: "Docker", icon: devicon("docker") },
 			{ name: "Linux", icon: devicon("linux") },
+			{ name: "TypeScript", icon: devicon("typescript") },
 		],
 	},
 ];
@@ -218,11 +214,19 @@ const baseBtnClass =
 
 		<div class="flex items-center gap-4 mb-3">
 			{profile.avatarUrl && (
-				<img
-					src={profile.avatarUrl}
-					alt={profile.name}
-					class="w-16 h-16 rounded-full object-cover border-2 border-emerald-600/40 dark:border-emerald-500/40 shrink-0 shadow-xs"
-				/>
+				<button
+					id="avatar-trigger"
+					type="button"
+					aria-label="Ampliar foto de perfil"
+					title="Clique para ampliar"
+					class="group relative w-16 h-16 md:w-18 md:h-18 rounded-full overflow-hidden border-2 border-emerald-600/40 dark:border-emerald-500/40 hover:border-emerald-500 hover:scale-105 hover:shadow-md hover:shadow-emerald-500/15 transform-gpu transition-all duration-300 ease-out shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+				>
+					<img
+						src={profile.avatarUrl}
+						alt={profile.name}
+						class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+					/>
+				</button>
 			)}
 			<div>
 				<h1 class="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 dark:text-zinc-100">
@@ -396,7 +400,7 @@ const baseBtnClass =
 			</div>
 		</section>
 
-		<!-- Projetos em Produção (Subdomínios com carregamento infinito) -->
+		<!-- Projetos em Produção (Carrossel estilo Mobile Center-Focus) -->
 		<section id="projetos">
 			<div class="flex items-center gap-3 mb-5">
 				<span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
@@ -409,10 +413,47 @@ const baseBtnClass =
 				</span>
 			</div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-				{productionProjects.map((project) => (
-					<ProjectCard {...project} />
-				))}
+			<!-- Trilho estilo App Mobile (centraliza o card ativo e mostra bordas dos vizinhos) -->
+			<div class="relative -mx-4 px-4 sm:mx-0 sm:px-0">
+				<div
+					id="projects-carousel"
+					tabindex="0"
+					aria-label="Carrossel de projetos"
+					class="flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-3 px-[7%] sm:px-[14%] cursor-grab active:cursor-grabbing focus:outline-none select-none"
+				>
+					{productionProjects.map((project, index) => (
+						<div
+							data-slide={index}
+							class="w-[86%] sm:w-[72%] shrink-0 snap-center flex transition-opacity duration-200 will-change-transform"
+						>
+							<div class="w-full flex [&>a]:w-full [&>article]:w-full">
+								<ProjectCard {...project} />
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+
+			<!-- Indicadores estilo Mobile (Pílulas táteis + contador discreto) -->
+			<div class="flex items-center justify-center gap-3 mt-3">
+				<div
+					id="projects-dots"
+					class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFFDF9] dark:bg-zinc-900/90 border border-stone-200/90 dark:border-zinc-800 shadow-2xs dark:shadow-none"
+					role="tablist"
+				>
+					{productionProjects.map((project, index) => (
+						<button
+							type="button"
+							data-dot={index}
+							aria-label={`Ver projeto ${project.title}`}
+							class={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+								index === 0
+									? "w-6 bg-emerald-600 dark:bg-emerald-400"
+									: "w-2 bg-stone-300 dark:bg-zinc-700 hover:bg-stone-400 dark:hover:bg-zinc-600"
+							}`}
+						/>
+					))}
+				</div>
 			</div>
 		</section>
 
@@ -424,14 +465,9 @@ const baseBtnClass =
 					Código & Repositórios
 				</h2>
 				<div class="h-px flex-1 bg-stone-200/90 dark:bg-zinc-800/80"></div>
-				<a
-					href={profile.gitlab}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="text-xs text-stone-600 dark:text-zinc-400 hover:text-emerald-700 dark:hover:text-emerald-400 transition shrink-0"
-				>
-					Acessar GitLab →
-				</a>
+				<span class="text-xs text-stone-500 dark:text-zinc-400 shrink-0">
+					GitLab & GitHub
+				</span>
 			</div>
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -455,10 +491,10 @@ const baseBtnClass =
 		id="back-to-top"
 		aria-label="Voltar ao topo"
 		title="Voltar ao topo"
-		class="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-[#FFFDF9] dark:bg-zinc-900 text-emerald-700 dark:text-emerald-400 border border-stone-200/90 dark:border-zinc-800 shadow-md hover:border-emerald-500/50 hover:bg-emerald-500/10 opacity-0 pointer-events-none translate-y-2 transition-all duration-300 cursor-pointer"
+		class="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-[#FFFDF9] dark:bg-zinc-900 text-emerald-700 dark:text-emerald-400 border border-stone-200/90 dark:border-zinc-800 shadow-lg hover:scale-105 hover:border-emerald-500/50 hover:bg-emerald-500/10 opacity-0 pointer-events-none translate-y-2 transition-all duration-300 cursor-pointer"
 	>
 		<svg
-			class="w-4 h-4"
+			class="w-5 h-5"
 			fill="none"
 			viewBox="0 0 24 24"
 			stroke="currentColor"
@@ -471,6 +507,48 @@ const baseBtnClass =
 			/>
 		</svg>
 	</button>
+
+	<!-- Modal de Ampliação da Foto de Perfil -->
+	{profile.avatarUrl && (
+		<div
+			id="avatar-modal"
+			role="dialog"
+			aria-modal="true"
+			aria-label={`Foto de perfil de ${profile.name}`}
+			class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 dark:bg-black/80 backdrop-blur-xs p-4 opacity-0 transition-opacity duration-200 ease-out"
+		>
+			<div
+				id="avatar-modal-content"
+				class="relative max-w-xs sm:max-w-sm w-full flex flex-col items-center scale-95 transition-transform duration-200 ease-out"
+			>
+				<button
+					id="avatar-close"
+					type="button"
+					aria-label="Fechar visualização"
+					class="self-end mb-3 p-2 rounded-full bg-[#FFFDF9]/90 dark:bg-zinc-900/90 text-stone-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 border border-stone-200/80 dark:border-zinc-800 transition cursor-pointer"
+				>
+					<svg
+						class="w-4 h-4"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2.5"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M6 18L18 6M6 6l12 12"
+						/>
+					</svg>
+				</button>
+				<img
+					src={profile.avatarUrl}
+					alt={profile.name}
+					class="w-64 h-64 sm:w-72 sm:h-72 rounded-2xl object-cover border-2 border-emerald-500/40 shadow-2xl shadow-emerald-500/15"
+				/>
+			</div>
+		</div>
+	)}
 </Layout>
 
 <script>
@@ -519,4 +597,181 @@ const baseBtnClass =
 	backToTopBtn?.addEventListener("click", () => {
 		window.scrollTo({ top: 0, behavior: "smooth" });
 	});
+
+	// Modal de ampliação da foto de perfil
+	const avatarTrigger = document.getElementById("avatar-trigger");
+	const avatarModal = document.getElementById("avatar-modal");
+	const avatarModalContent = document.getElementById("avatar-modal-content");
+	const avatarClose = document.getElementById("avatar-close");
+
+	const openAvatarModal = () => {
+		if (!avatarModal) return;
+		avatarModal.classList.remove("hidden");
+		avatarModal.classList.add("flex");
+		requestAnimationFrame(() => {
+			avatarModal.classList.remove("opacity-0");
+			avatarModalContent?.classList.remove("scale-95");
+			avatarModalContent?.classList.add("scale-100");
+		});
+	};
+
+	const closeAvatarModal = () => {
+		if (!avatarModal) return;
+		avatarModal.classList.add("opacity-0");
+		avatarModalContent?.classList.remove("scale-100");
+		avatarModalContent?.classList.add("scale-95");
+		setTimeout(() => {
+			avatarModal.classList.add("hidden");
+			avatarModal.classList.remove("flex");
+		}, 200);
+	};
+
+	avatarTrigger?.addEventListener("click", openAvatarModal);
+	avatarClose?.addEventListener("click", closeAvatarModal);
+	avatarModal?.addEventListener("click", (e) => {
+		if (e.target === avatarModal) closeAvatarModal();
+	});
+	document.addEventListener("keydown", (e) => {
+		if (
+			e.key === "Escape" &&
+			avatarModal &&
+			!avatarModal.classList.contains("hidden")
+		) {
+			closeAvatarModal();
+		}
+	});
+
+	// Carrossel estilo Mobile (Center-Focus fluido)
+	const carousel = document.getElementById("projects-carousel");
+	const slides = Array.from(
+		document.querySelectorAll<HTMLElement>("[data-slide]"),
+	);
+	const dots = Array.from(
+		document.querySelectorAll<HTMLButtonElement>("[data-dot]"),
+	);
+
+	const centerSlide = (index: number) => {
+		if (!carousel || !slides[index]) return;
+		const slide = slides[index];
+		const targetLeft =
+			slide.offsetLeft - (carousel.clientWidth - slide.offsetWidth) / 2;
+		carousel.scrollTo({ left: targetLeft, behavior: "smooth" });
+	};
+
+	let ticking = false;
+	const updateMobileCarousel = () => {
+		if (!carousel || slides.length === 0) return;
+		const viewportCenter = carousel.scrollLeft + carousel.clientWidth / 2;
+
+		let closestIndex = 0;
+		let closestDistance = Infinity;
+
+		slides.forEach((slide, index) => {
+			const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+			const distance = Math.abs(viewportCenter - slideCenter);
+
+			if (distance < closestDistance) {
+				closestDistance = distance;
+				closestIndex = index;
+			}
+
+			// Escala e opacidade contínuas conforme a proximidade do centro (estilo app mobile)
+			const maxDist = slide.offsetWidth * 0.9;
+			const ratio = Math.min(distance / maxDist, 1);
+			const scale = 1 - ratio * 0.07; // 1.00 no centro -> 0.93 nas laterais
+			const opacity = 1 - ratio * 0.35; // 1.00 no centro -> 0.65 nas laterais
+
+			slide.style.transform = `scale(${scale.toFixed(3)})`;
+			slide.style.opacity = opacity.toFixed(3);
+		});
+
+		dots.forEach((dot, i) => {
+			if (i === closestIndex) {
+				dot.className =
+					"h-2 w-6 rounded-full bg-emerald-600 dark:bg-emerald-400 transition-all duration-300 cursor-pointer";
+			} else {
+				dot.className =
+					"h-2 w-2 rounded-full bg-stone-300 dark:bg-zinc-700 hover:bg-stone-400 dark:hover:bg-zinc-600 transition-all duration-300 cursor-pointer";
+			}
+		});
+
+		ticking = false;
+	};
+
+	const onCarouselScroll = () => {
+		if (!ticking) {
+			requestAnimationFrame(updateMobileCarousel);
+			ticking = true;
+		}
+	};
+
+	// Clicar nas pílulas inferiores centraliza o card
+	dots.forEach((dot, index) => {
+		dot.addEventListener("click", () => centerSlide(index));
+	});
+
+	// Clicar em um card lateral traz ele suavemente para o centro
+	slides.forEach((slide, index) => {
+		slide.addEventListener("click", (e) => {
+			if (!carousel) return;
+			const viewportCenter =
+				carousel.scrollLeft + carousel.clientWidth / 2;
+			const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+			if (Math.abs(viewportCenter - slideCenter) > 40) {
+				e.preventDefault();
+				centerSlide(index);
+			}
+		});
+	});
+
+	// Arraste fluido com mouse (desativa snap durante o arraste e reativa ao soltar)
+	let isDragging = false;
+	let startX = 0;
+	let startScrollLeft = 0;
+	let hasMoved = false;
+
+	carousel?.addEventListener("mousedown", (e) => {
+		isDragging = true;
+		hasMoved = false;
+		startX = e.pageX;
+		startScrollLeft = carousel.scrollLeft;
+		carousel.style.scrollSnapType = "none";
+	});
+
+	window.addEventListener("mousemove", (e) => {
+		if (!isDragging || !carousel) return;
+		const dx = e.pageX - startX;
+		if (Math.abs(dx) > 5) hasMoved = true;
+		carousel.scrollLeft = startScrollLeft - dx * 1.2;
+	});
+
+	window.addEventListener("mouseup", () => {
+		if (!isDragging || !carousel) return;
+		isDragging = false;
+		carousel.style.scrollSnapType = "x mandatory";
+	});
+
+	carousel?.addEventListener(
+		"click",
+		(e) => {
+			if (hasMoved) {
+				e.preventDefault();
+				e.stopPropagation();
+				hasMoved = false;
+			}
+		},
+		true,
+	);
+
+	// Navegação por teclado
+	carousel?.addEventListener("keydown", (e) => {
+		const active = dots.findIndex((d) => d.classList.contains("w-6"));
+		if (e.key === "ArrowRight")
+			centerSlide(Math.min(slides.length - 1, active + 1));
+		if (e.key === "ArrowLeft") centerSlide(Math.max(0, active - 1));
+	});
+
+	carousel?.addEventListener("scroll", onCarouselScroll, { passive: true });
+	window.addEventListener("resize", updateMobileCarousel);
+	updateMobileCarousel();
 </script>
