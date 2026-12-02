@@ -1,43 +1,158 @@
-# Astro Starter Kit: Minimal
+# Portfólio Profissional — Enoque Teixeira Barbosa
 
-```sh
-npm create astro@latest -- --template minimal
-```
+[![Site](https://img.shields.io/badge/Site-znoque.com.br-10B981?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://znoque.com.br)
+[![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Código-fonte do meu portfólio pessoal e currículo interativo, disponível em **[znoque.com.br](https://znoque.com.br)**. O projeto foi construído com **Astro** (SSG) e **Tailwind CSS**, com foco em performance, clareza visual e apresentação da minha atuação em desenvolvimento backend **Java/Spring**, sistemas corporativos e projetos em andamento.
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
+## 🖥️ Prévia
+
+<table>
+  <thead>
+    <tr>
+      <th align="center">Tema Escuro (Desktop)</th>
+      <th align="center">Tema Claro (Desktop)</th>
+      <th align="center">Responsivo (Mobile)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="top">
+        <img src=".github/assets/preview-dark.png" alt="Prévia do portfólio no tema escuro (Desktop)" width="300" />
+      </td>
+      <td align="center" valign="top">
+        <img src=".github/assets/preview-light.png" alt="Prévia do portfólio no tema claro (Desktop)" width="300" />
+      </td>
+      <td align="center" valign="top">
+        <img src=".github/assets/preview-mobile.png" alt="Prévia do portfólio em dispositivo móvel" width="215" />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+> Clique em qualquer imagem para visualizá-la em tamanho completo no GitHub.
+
+---
+
+## 🎯 Sobre o Projeto
+
+* **Identidade & Posicionamento:** Apresentação profissional de **Enoque Teixeira Barbosa** — Desenvolvedor de Software Java & Sistemas Corporativos (Vitória da Conquista - BA, Brasil), com mais de 4 anos de experiência no ecossistema Spring, integrações financeiras e fiscais (SEFAZ), processamento assíncrono com JobRunr e bancos PostgreSQL/MariaDB.
+* **Arquitetura leve:** Site estático gerado com Astro e interatividade construída apenas com JavaScript vanilla e CSS nativo, sem frameworks pesados no cliente.
+* **Tema Claro & Escuro:** Alternância instantânea entre tema claro (*off-white* `#FAF8F5` / `#FFFDF9`) e tema escuro (`zinc-950`), com persistência em `localStorage` e script inline anti-*flicker* no `<head>`.
+
+---
+
+## ✨ Funcionalidades
+
+* **Cabeçalho & Contato Rápido:**
+  * Indicador de localização e disponibilidade (*Vitória da Conquista, BA*).
+  * Foto de perfil com modal/lightbox centralizado para ampliação (fechamento por botão, clique externo ou tecla `Esc`).
+  * Links diretos para **LinkedIn**, **GitLab**, **GitHub**, download do **Currículo em PDF** e botão **Copiar E-mail** (`contato@znoque.com.br`) com feedback visual.
+* **Sobre & Stack Técnica:**
+  * Resumo profissional voltado a sistemas corporativos de missão crítica.
+  * Grupos de **Stack & Ferramentas** (*Backend & Integrações*, *Dados & Infraestrutura* e *Frontend & Qualidade*) com ícones via Devicon CDN e SVGs inline customizados.
+* **Carrossel de Projetos (`#projetos`):**
+  * Carrossel *center-focus* responsivo com `scroll-snap`, suporte a arraste com mouse/toque, navegação por teclado (`ArrowLeft` / `ArrowRight`) e indicadores em pílula.
+  * Exibição de estágio por badges visuais: **Em Desenvolvimento** (*Recompra*) e **Em Breve** (*Marcador* e *Acervo*).
+* **Código & Repositórios:**
+  * Seção dedicada com acesso direto aos projetos públicos no **GitLab** e repositórios no **GitHub**.
+* **Segurança & Navegação:**
+  * Cabeçalhos HTTP de segurança configurados em `public/_headers` (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`).
+  * Botão flutuante **Voltar ao topo** exibido conforme a rolagem da página.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+* **[Astro](https://astro.build/)** (`^7.4.13`) — Geração de site estático (SSG)
+* **[Tailwind CSS](https://tailwindcss.com/)** (`^4.3.5`) & **`@tailwindcss/vite`** — Estilização e tema claro/escuro
+* **JavaScript (Vanilla) & TypeScript** (`astro/tsconfigs/strict`) — Interatividade do carrossel, modal, tema e área de transferência
+* **[Cloudflare Pages](https://pages.cloudflare.com/)** — Hospedagem, CDN e cabeçalhos HTTP via `public/_headers`
+
+---
+
+## 📁 Estrutura do Projeto
 
 ```text
-/
+├── .github/
+│   └── assets/               # Screenshots usadas na documentação do repositório
 ├── public/
+│   ├── _headers              # Cabeçalhos HTTP de segurança para Cloudflare Pages
+│   ├── avatar.jpg            # Foto de perfil
+│   ├── curriculo-enoque.pdf  # Currículo em PDF para download direto
+│   └── favicon.svg           # Ícone do site
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/
+│   │   └── ProjectCard.astro # Card reutilizável de projetos e repositórios
+│   ├── layouts/
+│   │   └── Layout.astro      # Estrutura HTML base, SEO, fonte Inter e script anti-flicker
+│   ├── pages/
+│   │   └── index.astro       # Página principal (Hero, Sobre, Stack, Carrossel e Repositórios)
+│   └── styles/
+│       └── global.css        # Importação do Tailwind CSS, @custom-variant dark e utilitários
+├── astro.config.mjs          # Configuração do Astro com plugin Tailwind Vite
+├── package.json              # Dependências e scripts NPM
+└── tsconfig.json             # Configuração TypeScript estrita do Astro
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+---
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 🚀 Como Executar Localmente
 
-Any static assets, like images, can be placed in the `public/` directory.
+### Pré-requisitos
 
-## 🧞 Commands
+* **Node.js** `>= 22.23.4` (definido em `package.json`)
+* **npm**
 
-All commands are run from the root of the project, from a terminal:
+### Comandos
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```bash
+# Clonar o repositório
+git clone https://github.com/Znoque/portifolio-profissional.git
+cd portifolio-profissional
 
-## 👀 Want to learn more?
+# Instalar dependências
+npm install
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+# Iniciar servidor de desenvolvimento (http://localhost:4321)
+npm run dev
+
+# Gerar build de produção na pasta dist/
+npm run build
+
+# Visualizar o build de produção localmente
+npm run preview
+```
+
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run dev` | Inicia o servidor local de desenvolvimento em `localhost:4321` |
+| `npm run build` | Gera os arquivos estáticos de produção em `./dist/` |
+| `npm run preview` | Serve localmente o build gerado em `./dist/` |
+| `npm run astro ...` | Executa comandos da CLI do Astro (`astro check`, `astro add`, etc.) |
+
+---
+
+## ☁️ Deploy
+
+O deploy é feito no **Cloudflare Pages** com as seguintes configurações:
+
+* **Build command:** `npm run build`
+* **Build output directory:** `dist`
+* **Domínio:** `znoque.com.br`
+
+---
+
+## 👋 Autor
+
+**Enoque Teixeira Barbosa**  
+📌 Vitória da Conquista - BA, Brasil
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/enoque-teixeira-barbosa/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Znoque)
+[![GitLab](https://img.shields.io/badge/GitLab-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white)](https://gitlab.com/Znoque)
+[![E-mail](https://img.shields.io/badge/Email-contato%40znoque.com.br-0EA5E9?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:contato@znoque.com.br)
