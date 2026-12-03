@@ -24,3 +24,73 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
+
+/* Ícones de tecnologia: coloridos por padrão em touch e interativos no hover/foco em desktop */
+.tech-icon {
+    transition: filter 300ms ease, opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tech-icon {
+        filter: grayscale(100%);
+        opacity: 0.75;
+    }
+
+    .group:hover .tech-icon,
+    .group:focus-within .tech-icon,
+    [data-slide][data-active="true"] .tech-icon {
+        filter: grayscale(0%);
+        opacity: 1;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    [data-slide]:not([data-active="true"]) .tech-icon {
+        filter: grayscale(100%);
+        opacity: 0.7;
+    }
+}
+
+/* Destaque de borda para o card centralizado no carrossel */
+[data-slide][data-active="true"] [data-project-variant="dev"] {
+    border-color: rgb(245 158 11 / 0.4);
+}
+
+[data-slide][data-active="true"] [data-project-variant="upcoming"] {
+    border-color: rgb(14 165 233 / 0.4);
+}
+
+[data-slide][data-active="true"] [data-project-variant="active"] {
+    border-color: rgb(16 185 129 / 0.4);
+}
+
+/* Expansão suave do resumo na linha do tempo de experiência */
+.timeline-summary {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 280ms ease, opacity 240ms ease, margin-top 280ms ease;
+}
+
+.timeline-summary > div {
+    overflow: hidden;
+}
+
+.timeline-item[data-open="true"] {
+    border-color: rgb(16 185 129 / 0.4);
+}
+
+.timeline-item[data-open="true"] .timeline-summary {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 0.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .timeline-item:hover .timeline-summary,
+    .timeline-item:focus-within .timeline-summary {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        margin-top: 0.75rem;
+    }
+}

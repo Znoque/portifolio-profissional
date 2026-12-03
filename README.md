@@ -52,9 +52,11 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
   * Indicador de localização e disponibilidade (*Vitória da Conquista, BA*).
   * Foto de perfil com modal/lightbox centralizado para ampliação (fechamento por botão, clique externo ou tecla `Esc`).
   * Links diretos para **LinkedIn**, **GitLab**, **GitHub**, download do **Currículo em PDF** e botão **Copiar E-mail** (`contato@znoque.com.br`) com feedback visual.
-* **Sobre & Stack Técnica:**
-  * Resumo profissional voltado a sistemas corporativos de missão crítica.
-  * Grupos de **Stack & Ferramentas** (*Backend & Integrações*, *Dados & Infraestrutura* e *Frontend & Qualidade*) com ícones via Devicon CDN e SVGs inline customizados.
+* **Sobre & Experiência (`#experiencia`):**
+  * Resumo profissional voltado a arquitetura backend, qualidade de código e sistemas corporativos de missão crítica.
+  * Linha do tempo vertical com histórico profissional (**Quality Internet**, **FLEM** e **SESI**), com destaque para o cargo atual e resumo expansível ao passar o mouse (desktop) ou tocar no card (mobile).
+* **Stack Técnica:**
+  * Grupos de **Stack & Ferramentas** (*Backend & Integrações*, *Dados & Infraestrutura* e *Frontend & Qualidade*) com ícones via Devicon CDN e SVGs inline customizados (coloridos por padrão em dispositivos touch e com destaque no *hover* no desktop).
 * **Carrossel de Projetos (`#projetos`):**
   * Carrossel *center-focus* responsivo com `scroll-snap`, suporte a arraste com mouse/toque, navegação por teclado (`ArrowLeft` / `ArrowRight`) e indicadores em pílula.
   * Exibição de estágio por badges visuais: **Em Desenvolvimento** (*Recompra*) e **Em Breve** (*Marcador* e *Acervo*).

@@ -37,17 +37,19 @@ const hoverBorderClass = isUpcoming
   : isInDev
     ? "hover:border-amber-500/40 dark:hover:border-amber-500/35 focus-visible:border-amber-500/50"
     : "hover:border-emerald-500/40 dark:hover:border-emerald-500/35 focus-visible:border-emerald-500/50";
+const variant = isUpcoming ? "upcoming" : isInDev ? "dev" : "active";
 ---
 
 <Tag
+  data-project-variant={variant}
   {...(hasExternalUrl
     ? { href: url, target: "_blank", rel: "noopener noreferrer" }
     : {})}
-  class={`group flex flex-col justify-between p-5 rounded-xl border border-stone-200/90 dark:border-zinc-800/80 bg-[#FFFDF9] dark:bg-zinc-900/40 hover:bg-[#FFFDF9] dark:hover:bg-zinc-900/90 ${hoverBorderClass} hover:scale-[1.018] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5 dark:hover:shadow-black/40 focus-visible:outline-none focus-visible:scale-[1.018] transform-gpu transition-all duration-300 ease-out shadow-2xs dark:shadow-none`}
+  class={`group flex flex-col justify-between p-4 sm:p-5 rounded-xl border border-stone-200/90 dark:border-zinc-800/80 bg-[#FFFDF9] dark:bg-zinc-900/40 hover:bg-[#FFFDF9] dark:hover:bg-zinc-900/90 ${hoverBorderClass} hover:scale-[1.018] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5 dark:hover:shadow-black/40 focus-visible:outline-none focus-visible:scale-[1.018] transform-gpu transition-all duration-300 ease-out shadow-2xs dark:shadow-none`}
 >
   <div>
-    <div class="flex items-start justify-between gap-4 mb-3">
-      <h3 class="text-base font-semibold text-stone-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-3">
+      <h3 class="text-base font-semibold text-stone-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-2 min-w-0">
         {title}
         {hasExternalUrl && (
           <span class="text-stone-400 dark:text-zinc-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm">
@@ -57,9 +59,9 @@ const hoverBorderClass = isUpcoming
       </h3>
 
       {badge && (
-        <span class={`shrink-0 inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full border ${getBadgeStyle()}`}>
+        <span class={`max-w-full inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium px-2.5 py-0.5 rounded-full border whitespace-nowrap ${getBadgeStyle()}`}>
           {loading && (
-            <span class={`w-1.5 h-1.5 rounded-full animate-ping ${isUpcoming ? "bg-sky-500" : "bg-amber-500"}`}></span>
+            <span class={`w-1.5 h-1.5 rounded-full animate-ping shrink-0 ${isUpcoming ? "bg-sky-500" : "bg-amber-500"}`}></span>
           )}
           {badge}
         </span>
@@ -107,7 +109,7 @@ const hoverBorderClass = isUpcoming
               src={icon}
               alt={name}
               loading="lazy"
-              class="w-3.5 h-3.5 object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+              class="tech-icon w-3.5 h-3.5 object-contain"
             />
           )}
           {name}
