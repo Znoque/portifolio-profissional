@@ -416,13 +416,11 @@ const baseBtnClass =
 			</div>
 
 			<div class="relative border-l border-stone-200/90 dark:border-zinc-800/80 ml-1 pl-6 space-y-4">
-				{experience.map((item) => (
-					<button
-						type="button"
+				{experience.map((item, index) => (
+					<div
 						data-timeline-item
 						data-open="false"
-						aria-expanded="false"
-						class={`timeline-item group relative w-full text-left p-4 sm:p-5 rounded-xl border bg-[#FFFDF9] dark:bg-zinc-900/40 hover:bg-[#FFFDF9] dark:hover:bg-zinc-900/90 hover:border-emerald-500/40 dark:hover:border-emerald-500/35 focus-visible:outline-none focus-visible:border-emerald-500/50 transition-all duration-300 shadow-2xs dark:shadow-none cursor-pointer ${
+						class={`timeline-item group relative w-full text-left p-4 sm:p-5 rounded-xl border bg-[#FFFDF9] dark:bg-zinc-900/40 hover:bg-[#FFFDF9] dark:hover:bg-zinc-900/90 hover:border-emerald-500/40 dark:hover:border-emerald-500/35 has-focus-visible:border-emerald-500/50 has-focus-visible:ring-2 has-focus-visible:ring-emerald-500/40 transition-all duration-300 shadow-2xs dark:shadow-none cursor-pointer ${
 							item.current
 								? "border-emerald-500/35 dark:border-emerald-500/30"
 								: "border-stone-200/90 dark:border-zinc-800/80"
@@ -438,8 +436,14 @@ const baseBtnClass =
 						/>
 
 						<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-							<div class="min-w-0">
-								<h3 class="text-sm sm:text-base font-semibold text-stone-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+							<h3 class="min-w-0 text-sm sm:text-base font-semibold text-stone-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+								<button
+									type="button"
+									data-timeline-toggle
+									aria-expanded="false"
+									aria-controls={`experiencia-resumo-${index}`}
+									class="text-left cursor-pointer focus-visible:outline-none"
+								>
 									{item.role}
 									<span class="text-stone-400 dark:text-zinc-500 font-normal">
 										{" "}·{" "}
@@ -447,8 +451,8 @@ const baseBtnClass =
 									<span class="text-emerald-700 dark:text-emerald-400 font-medium">
 										{item.company}
 									</span>
-								</h3>
-							</div>
+								</button>
+							</h3>
 
 							<span
 								class={`text-[11px] sm:text-xs font-medium px-2.5 py-0.5 rounded-full border whitespace-nowrap ${
@@ -461,14 +465,14 @@ const baseBtnClass =
 							</span>
 						</div>
 
-						<div class="timeline-summary">
+						<div class="timeline-summary" id={`experiencia-resumo-${index}`}>
 							<div>
 								<p class="text-xs sm:text-sm text-stone-600 dark:text-zinc-400 leading-relaxed">
 									{item.summary}
 								</p>
 							</div>
 						</div>
-					</button>
+					</div>
 				))}
 			</div>
 		</section>
@@ -496,7 +500,7 @@ const baseBtnClass =
 											src={item.icon}
 											alt={item.name}
 											loading="lazy"
-											class={`tech-icon w-4 h-4 object-contain ${item.invertDark ? "dark:invert" : ""}`}
+											class="tech-icon w-4 h-4 object-contain"
 										/>
 									)}
 									{item.name}
@@ -529,7 +533,7 @@ const baseBtnClass =
 					id="projects-carousel"
 					tabindex="0"
 					aria-label="Carrossel de projetos"
-					class="flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-3 px-[7%] sm:px-[14%] cursor-grab active:cursor-grabbing focus:outline-none select-none"
+					class="flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-3 px-[7%] sm:px-[14%] cursor-grab active:cursor-grabbing rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 select-none"
 				>
 					{productionProjects.map((project, index) => (
 						<div
@@ -671,7 +675,13 @@ const baseBtnClass =
 	btn?.addEventListener("click", async () => {
 		const email = btn.getAttribute("data-email");
 		if (!email || !btnText) return;
-		await navigator.clipboard.writeText(email);
+		try {
+			await navigator.clipboard.writeText(email);
+		} catch {
+			// Sem permissão ou API indisponível: abre o cliente de e-mail
+			window.location.href = `mailto:${email}`;
+			return;
+		}
 		const originalText = btnText.textContent;
 		btnText.textContent = "E-mail copiado!";
 		btn.classList.add("border-emerald-500", "bg-emerald-500/15");
@@ -896,14 +906,18 @@ const baseBtnClass =
 	updateMobileCarousel();
 
 	// Alternância de resumo na linha do tempo (toque/clique)
-	const timelineItems = document.querySelectorAll<HTMLButtonElement>(
+	// O cartão inteiro é clicável; o botão interno garante acesso por teclado
+	const timelineItems = document.querySelectorAll<HTMLElement>(
 		"[data-timeline-item]",
 	);
 	timelineItems.forEach((item) => {
+		const toggle = item.querySelector<HTMLButtonElement>(
+			"[data-timeline-toggle]",
+		);
 		item.addEventListener("click", () => {
-			const isOpen = item.getAttribute("data-open") === "true";
-			item.setAttribute("data-open", isOpen ? "false" : "true");
-			item.setAttribute("aria-expanded", isOpen ? "false" : "true");
+			const willOpen = item.getAttribute("data-open") !== "true";
+			item.setAttribute("data-open", String(willOpen));
+			toggle?.setAttribute("aria-expanded", String(willOpen));
 		});
 	});
 </script>
