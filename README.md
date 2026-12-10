@@ -56,7 +56,7 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
   * Resumo profissional voltado a arquitetura backend, qualidade de código e sistemas corporativos de missão crítica.
   * Linha do tempo vertical com histórico profissional (**Quality Internet**, **FLEM** e **SESI**), com destaque para o cargo atual e resumo expansível ao passar o mouse (desktop) ou tocar no card (mobile).
 * **Stack Técnica:**
-  * Grupos de **Stack & Ferramentas** (*Backend & Integrações*, *Dados & Infraestrutura* e *Frontend & Qualidade*) com ícones via Devicon CDN e SVGs inline customizados (coloridos por padrão em dispositivos touch e com destaque no *hover* no desktop).
+  * Grupos de **Stack & Ferramentas** (*Backend & Integrações*, *Dados & Infraestrutura* e *Frontend & Qualidade*) com ícones do Devicon (`v2.18.0`) e SVGs próprios hospedados localmente em `src/assets/icons/` (coloridos por padrão em dispositivos touch e com destaque no *hover* no desktop).
 * **Carrossel de Projetos (`#projetos`):**
   * Carrossel *center-focus* responsivo com `scroll-snap`, suporte a arraste com mouse/toque, navegação por teclado (`ArrowLeft` / `ArrowRight`) e indicadores em pílula.
   * Exibição de estágio por badges visuais: **Em Desenvolvimento** (*Recompra*) e **Em Breve** (*Marcador* e *Acervo*).
@@ -65,6 +65,9 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
 * **Segurança & Navegação:**
   * Cabeçalhos HTTP de segurança configurados em `public/_headers` (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`).
   * Botão flutuante **Voltar ao topo** exibido conforme a rolagem da página.
+* **Performance & SEO:**
+  * Nenhuma requisição a domínios externos: fonte **Inter** auto-hospedada (com *preload*), ícones locais e foto de perfil otimizada em AVIF/WebP via `astro:assets`.
+  * Meta tags **Open Graph** e **Twitter Card** com imagem de prévia (`public/og-image.jpg`) e URL canônica.
 
 ---
 
@@ -73,7 +76,9 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
 * **[Astro](https://astro.build/)** (`^7.4.13`) — Geração de site estático (SSG)
 * **[Tailwind CSS](https://tailwindcss.com/)** (`^4.3.5`) & **`@tailwindcss/vite`** — Estilização e tema claro/escuro
 * **JavaScript (Vanilla) & TypeScript** (`astro/tsconfigs/strict`) — Interatividade do carrossel, modal, tema e área de transferência
+* **[Fontsource](https://fontsource.org/)** (`@fontsource-variable/inter`) — Fonte Inter variável auto-hospedada
 * **[Cloudflare Pages](https://pages.cloudflare.com/)** — Hospedagem, CDN e cabeçalhos HTTP via `public/_headers`
+* **GitHub Actions** — CI com `astro check` e build a cada push/PR na `main`
 
 ---
 
@@ -81,21 +86,35 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
 
 ```text
 ├── .github/
-│   └── assets/               # Screenshots usadas na documentação do repositório
+│   ├── assets/                     # Screenshots usadas na documentação do repositório
+│   └── workflows/ci.yml            # CI: astro check + build
 ├── public/
-│   ├── _headers              # Cabeçalhos HTTP de segurança para Cloudflare Pages
-│   ├── avatar.jpg            # Foto de perfil
-│   ├── curriculo-enoque.pdf  # Currículo em PDF para download direto
-│   └── favicon.svg           # Ícone do site
+│   ├── _headers                    # Cabeçalhos HTTP de segurança para Cloudflare Pages
+│   ├── curriculo-enoque.pdf        # Currículo em PDF para download direto
+│   ├── favicon.svg                 # Ícone do site
+│   └── og-image.jpg                # Imagem de prévia para redes sociais (1200×630)
 ├── src/
+│   ├── assets/
+│   │   ├── avatar.jpg              # Foto de perfil (otimizada no build para AVIF/WebP)
+│   │   └── icons/                  # Ícones de tecnologias (Devicon + SVGs próprios)
 │   ├── components/
-│   │   └── ProjectCard.astro # Card reutilizável de projetos e repositórios
+│   │   ├── Hero.astro              # Cabeçalho: localização, avatar, nome e links de contato
+│   │   ├── ProfileAvatar.astro     # Foto de perfil com modal de ampliação
+│   │   ├── ThemeToggle.astro       # Alternância de tema claro/escuro
+│   │   ├── SectionHeader.astro     # Título padrão das seções
+│   │   ├── ExperienceTimeline.astro # Linha do tempo de experiência
+│   │   ├── TechStack.astro         # Grupos de stack e ferramentas
+│   │   ├── ProjectsCarousel.astro  # Carrossel de aplicações
+│   │   ├── ProjectCard.astro       # Card reutilizável de projetos e repositórios
+│   │   └── BackToTop.astro         # Botão flutuante "voltar ao topo"
+│   ├── data/
+│   │   └── portfolio.ts            # Conteúdo: perfil, experiência, stack, projetos e repositórios
 │   ├── layouts/
-│   │   └── Layout.astro      # Estrutura HTML base, SEO, fonte Inter e script anti-flicker
+│   │   └── Layout.astro            # Estrutura HTML base, SEO, fonte Inter e script anti-flicker
 │   ├── pages/
-│   │   └── index.astro       # Página principal (Hero, Sobre, Stack, Carrossel e Repositórios)
+│   │   └── index.astro             # Página principal (composição das seções)
 │   └── styles/
-│       └── global.css        # Importação do Tailwind CSS, @custom-variant dark e utilitários
+│       └── global.css              # Tailwind CSS, fonte do tema, @custom-variant dark e utilitários
 ├── astro.config.mjs          # Configuração do Astro com plugin Tailwind Vite
 ├── package.json              # Dependências e scripts NPM
 └── tsconfig.json             # Configuração TypeScript estrita do Astro
@@ -135,6 +154,7 @@ npm run preview
 | `npm run dev` | Inicia o servidor local de desenvolvimento em `localhost:4321` |
 | `npm run build` | Gera os arquivos estáticos de produção em `./dist/` |
 | `npm run preview` | Serve localmente o build gerado em `./dist/` |
+| `npm run check` | Verifica tipos e diagnósticos dos arquivos `.astro` e `.ts` |
 | `npm run astro ...` | Executa comandos da CLI do Astro (`astro check`, `astro add`, etc.) |
 
 ---

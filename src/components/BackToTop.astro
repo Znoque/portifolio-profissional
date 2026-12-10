@@ -1,0 +1,44 @@
+---
+// Botão fixo "voltar ao topo", visível após rolar 250px
+---
+
+<button
+  id="back-to-top"
+  type="button"
+  aria-label="Voltar ao topo"
+  title="Voltar ao topo"
+  class="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-[#FFFDF9] dark:bg-zinc-900 text-emerald-700 dark:text-emerald-400 border border-stone-200/90 dark:border-zinc-800 shadow-lg hover:scale-105 hover:border-emerald-500/50 hover:bg-emerald-500/10 opacity-0 pointer-events-none translate-y-2 transition-all duration-300 cursor-pointer"
+>
+  <svg
+    class="w-5 h-5"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    stroke-width="2.5"
+    aria-hidden="true"
+  >
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  const button = document.getElementById("back-to-top");
+  const hiddenClasses = ["opacity-0", "pointer-events-none", "translate-y-2"];
+
+  const update = () => {
+    if (!button) return;
+    const hidden = window.scrollY <= 250;
+    button.classList.toggle(hiddenClasses[0], hidden);
+    button.classList.toggle(hiddenClasses[1], hidden);
+    button.classList.toggle(hiddenClasses[2], hidden);
+    // Fora da ordem de tabulação enquanto invisível
+    button.tabIndex = hidden ? -1 : 0;
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+
+  button?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>

@@ -1,0 +1,125 @@
+---
+import { Picture } from "astro:assets";
+import avatar from "../assets/avatar.jpg";
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const formats = ["avif", "webp"] as const;
+---
+
+<button
+  id="avatar-trigger"
+  type="button"
+  aria-label="Ampliar foto de perfil"
+  aria-haspopup="dialog"
+  title="Clique para ampliar"
+  class="group relative w-16 h-16 md:w-18 md:h-18 rounded-full overflow-hidden border-2 border-emerald-600/40 dark:border-emerald-500/40 hover:border-emerald-500 hover:scale-105 hover:shadow-md hover:shadow-emerald-500/15 transform-gpu transition-all duration-300 ease-out shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+>
+  <Picture
+    src={avatar}
+    alt={name}
+    formats={[...formats]}
+    width={144}
+    height={144}
+    widths={[72, 144]}
+    sizes="(min-width: 768px) 72px, 64px"
+    loading="eager"
+    fetchpriority="high"
+    pictureAttributes={{ class: "block w-full h-full" }}
+    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+  />
+</button>
+
+<!-- Modal de ampliação da foto de perfil -->
+<div
+  id="avatar-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label={`Foto de perfil de ${name}`}
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 dark:bg-black/80 backdrop-blur-xs p-4 opacity-0 transition-opacity duration-200 ease-out"
+>
+  <div
+    id="avatar-modal-content"
+    class="relative max-w-xs sm:max-w-sm w-full flex flex-col items-center scale-95 transition-transform duration-200 ease-out"
+  >
+    <button
+      id="avatar-close"
+      type="button"
+      aria-label="Fechar visualização"
+      class="self-end mb-3 p-2 rounded-full bg-[#FFFDF9]/90 dark:bg-zinc-900/90 text-stone-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 border border-stone-200/80 dark:border-zinc-800 transition cursor-pointer"
+    >
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2.5"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <Picture
+      src={avatar}
+      alt={name}
+      formats={[...formats]}
+      width={288}
+      height={288}
+      widths={[256, 288, 399]}
+      sizes="(min-width: 640px) 288px, 256px"
+      loading="lazy"
+      class="w-64 h-64 sm:w-72 sm:h-72 rounded-2xl object-cover border-2 border-emerald-500/40 shadow-2xl shadow-emerald-500/15"
+    />
+  </div>
+</div>
+
+<script>
+  const trigger = document.getElementById("avatar-trigger");
+  const modal = document.getElementById("avatar-modal");
+  const content = document.getElementById("avatar-modal-content");
+  const closeBtn = document.getElementById("avatar-close");
+
+  const isOpen = () => modal && !modal.classList.contains("hidden");
+
+  const open = () => {
+    if (!modal) return;
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      modal.classList.remove("opacity-0");
+      content?.classList.replace("scale-95", "scale-100");
+      closeBtn?.focus();
+    });
+  };
+
+  const close = () => {
+    if (!modal || !isOpen()) return;
+    modal.classList.add("opacity-0");
+    content?.classList.replace("scale-100", "scale-95");
+    document.documentElement.style.overflow = "";
+    setTimeout(() => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      trigger?.focus();
+    }, 200);
+  };
+
+  trigger?.addEventListener("click", open);
+  closeBtn?.addEventListener("click", close);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!isOpen()) return;
+    if (e.key === "Escape") close();
+    // O único elemento focável no modal é o botão de fechar: mantém o foco nele
+    if (e.key === "Tab") {
+      e.preventDefault();
+      closeBtn?.focus();
+    }
+  });
+</script>

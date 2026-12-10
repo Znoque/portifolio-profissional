@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  /** Texto auxiliar à direita (ex.: "GitLab & GitHub") */
+  aside?: string;
+  accent?: "emerald" | "amber";
+}
+
+const { title, aside, accent = "emerald" } = Astro.props;
+
+const dotClass = accent === "amber" ? "bg-amber-500" : "bg-emerald-500";
+const titleClass =
+  "text-base font-bold tracking-tight text-stone-800 dark:text-zinc-100";
+const lineClass = "h-px flex-1 bg-stone-200/90 dark:bg-zinc-800/80";
+---
+
+{
+  aside ? (
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-5">
+      <div class="flex items-center gap-3">
+        <span class={`w-2 h-2 rounded-full shrink-0 ${dotClass}`} />
+        <h2 class={`${titleClass} whitespace-nowrap`}>{title}</h2>
+      </div>
+      <div class={`hidden sm:block ${lineClass}`} />
+      <span class="text-xs text-stone-500 dark:text-zinc-400 pl-5 sm:pl-0">
+        {aside}
+      </span>
+    </div>
+  ) : (
+    <div class="flex items-center gap-3 mb-5">
+      <span class={`w-2 h-2 rounded-full shrink-0 ${dotClass}`} />
+      <h2 class={titleClass}>{title}</h2>
+      <div class={lineClass} />
+    </div>
+  )
+}
