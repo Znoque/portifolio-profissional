@@ -22,13 +22,13 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
   <tbody>
     <tr>
       <td align="center" valign="top">
-        <img src=".github/assets/preview-dark.png" alt="Prévia do portfólio no tema escuro (Desktop)" width="300" />
+        <img src=".github/assets/preview-dark.webp" alt="Prévia do portfólio no tema escuro (Desktop)" width="300" />
       </td>
       <td align="center" valign="top">
-        <img src=".github/assets/preview-light.png" alt="Prévia do portfólio no tema claro (Desktop)" width="300" />
+        <img src=".github/assets/preview-light.webp" alt="Prévia do portfólio no tema claro (Desktop)" width="300" />
       </td>
       <td align="center" valign="top">
-        <img src=".github/assets/preview-mobile.png" alt="Prévia do portfólio em dispositivo móvel" width="215" />
+        <img src=".github/assets/preview-mobile.webp" alt="Prévia do portfólio em dispositivo móvel" width="215" />
       </td>
     </tr>
   </tbody>
@@ -68,12 +68,14 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
 * **Performance & SEO:**
   * Nenhuma requisição a domínios externos: fonte **Inter** auto-hospedada (com *preload*), ícones locais e foto de perfil otimizada em AVIF/WebP via `astro:assets`.
   * Meta tags **Open Graph** e **Twitter Card** com imagem de prévia (`public/og-image.jpg`) e URL canônica.
+  * `sitemap` gerado no build (`@astrojs/sitemap`), `robots.txt` e página 404 própria.
+  * Animações desativadas para quem usa `prefers-reduced-motion`.
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-* **[Astro](https://astro.build/)** (`^7.4.13`) — Geração de site estático (SSG)
+* **[Astro](https://astro.build/)** (`^7.5.2`) — Geração de site estático (SSG)
 * **[Tailwind CSS](https://tailwindcss.com/)** (`^4.3.5`) & **`@tailwindcss/vite`** — Estilização e tema claro/escuro
 * **JavaScript (Vanilla) & TypeScript** (`astro/tsconfigs/strict`) — Interatividade do carrossel, modal, tema e área de transferência
 * **[Fontsource](https://fontsource.org/)** (`@fontsource-variable/inter`) — Fonte Inter variável auto-hospedada
@@ -92,7 +94,8 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
 │   ├── _headers                    # Cabeçalhos HTTP de segurança para Cloudflare Pages
 │   ├── curriculo-enoque.pdf        # Currículo em PDF para download direto
 │   ├── favicon.svg                 # Ícone do site
-│   └── og-image.jpg                # Imagem de prévia para redes sociais (1200×630)
+│   ├── og-image.jpg                # Imagem de prévia para redes sociais (1200×630)
+│   └── robots.txt                  # Regras para buscadores e endereço do sitemap
 ├── src/
 │   ├── assets/
 │   │   ├── avatar.jpg              # Foto de perfil (otimizada no build para AVIF/WebP)
@@ -112,6 +115,7 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
 │   ├── layouts/
 │   │   └── Layout.astro            # Estrutura HTML base, SEO, fonte Inter e script anti-flicker
 │   ├── pages/
+│   │   ├── 404.astro               # Página de erro para endereços inexistentes
 │   │   └── index.astro             # Página principal (composição das seções)
 │   └── styles/
 │       └── global.css              # Tailwind CSS, fonte do tema, @custom-variant dark e utilitários

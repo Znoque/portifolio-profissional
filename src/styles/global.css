@@ -99,3 +99,20 @@
         margin-top: 0.75rem;
     }
 }
+
+/* Acessibilidade: desliga animações e rolagem suave para quem pediu menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Barra cheia e estática: parada em 1/3, pareceria um progresso real */
+    .animate-indeterminate {
+        width: 100%;
+        opacity: 0.6;
+    }
+}

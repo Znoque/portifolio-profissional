@@ -65,13 +65,17 @@ const idleDotClass =
   const carousel = document.getElementById("projects-carousel");
   const slides = Array.from(document.querySelectorAll<HTMLElement>("[data-slide]"));
   const dots = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dot]"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let activeIndex = 0;
 
   const centerSlide = (index: number) => {
     const slide = slides[index];
     if (!carousel || !slide) return;
     const targetLeft = slide.offsetLeft - (carousel.clientWidth - slide.offsetWidth) / 2;
-    carousel.scrollTo({ left: targetLeft, behavior: "smooth" });
+    carousel.scrollTo({
+      left: targetLeft,
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
   };
 
   const setActiveDot = (index: number) => {

@@ -39,6 +39,7 @@
   update();
 
   button?.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // A suavidade vem do CSS (scroll-smooth), que respeita prefers-reduced-motion
+    window.scrollTo({ top: 0 });
   });
 </script>
