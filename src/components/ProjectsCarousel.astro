@@ -11,11 +11,12 @@ const idleDotClass =
 <section id="projetos">
   <SectionHeader
     title="Projetos & Aplicações"
-    aside="Subdomínios znoque.com.br"
+    aside="znoque.com.br"
     accent="amber"
   />
 
-  <!-- Trilho estilo app mobile (centraliza o card ativo e mostra as bordas dos vizinhos) -->
+  <!-- Trilho estilo app mobile: o padding lateral define a largura do card (w-full do espaço
+       restante), o que permite centralizar também o primeiro e o último -->
   <div class="relative -mx-4 px-4 sm:mx-0 sm:px-0">
     <div
       id="projects-carousel"
@@ -23,14 +24,14 @@ const idleDotClass =
       role="region"
       aria-roledescription="carrossel"
       aria-label="Carrossel de projetos (use as setas para navegar)"
-      class="flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-3 px-[7%] sm:px-[14%] cursor-grab active:cursor-grabbing rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 select-none"
+      class="relative flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-3 px-[7%] sm:px-[14%] cursor-grab active:cursor-grabbing rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 select-none"
     >
       {
         applications.map((project, index) => (
           <div
             data-slide={index}
             data-active={index === 0 ? "true" : "false"}
-            class="w-[86%] sm:w-[72%] shrink-0 snap-center flex transition-opacity duration-200 will-change-transform"
+            class="w-full shrink-0 snap-center flex transition-opacity duration-200 will-change-transform"
           >
             <div class="w-full flex [&>a]:w-full [&>article]:w-full">
               <ProjectCard {...project} />
@@ -135,10 +136,8 @@ const idleDotClass =
   // Clicar num card lateral traz ele para o centro (em vez de seguir o link)
   slides.forEach((slide, index) => {
     slide.addEventListener("click", (e) => {
-      if (!carousel) return;
-      const viewportCenter = carousel.scrollLeft + carousel.clientWidth / 2;
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      if (Math.abs(viewportCenter - slideCenter) > 40) {
+      // detail 0 = teclado ou leitor de tela: segue o link normalmente
+      if (index !== activeIndex && e.detail !== 0) {
         e.preventDefault();
         centerSlide(index);
       }
@@ -150,6 +149,9 @@ const idleDotClass =
   let hasMoved = false;
   let startX = 0;
   let startScrollLeft = 0;
+
+  // Evita que o navegador arraste o link do card no lugar do carrossel
+  carousel?.addEventListener("dragstart", (e) => e.preventDefault());
 
   carousel?.addEventListener("mousedown", (e) => {
     isDragging = true;

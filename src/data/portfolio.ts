@@ -38,6 +38,9 @@ export const tech = {
 	jsf: { name: "JSF / PrimeFaces", icon: icon("ui.svg") },
 	junit: { name: "JUnit", icon: icon("junit.svg") },
 	selenium: { name: "Selenium", icon: icon("selenium.svg") },
+	astro: { name: "Astro", icon: icon("astro.svg") },
+	tailwind: { name: "Tailwind CSS", icon: icon("tailwindcss.svg") },
+	githubActions: { name: "GitHub Actions", icon: icon("githubactions.svg") },
 	mockitoJacoco: { name: "Mockito & JaCoCo", icon: icon("shield.svg") },
 } satisfies Record<string, Tech>;
 
@@ -143,8 +146,22 @@ export interface Project {
 	loading?: boolean;
 }
 
-// Aplicações em subdomínios (ainda sigilosas: sem descrição detalhada por enquanto)
+// Aplicações no domínio znoque.com.br (sem descrição = ainda sigilosas)
 export const applications: Project[] = [
+	{
+		title: "Portfólio",
+		description:
+			"Este site: página estática sem requisições a domínios externos, com política de segurança (CSP) restrita, navegação por teclado e verificação automática a cada publicação. Código aberto no GitHub.",
+		url: "https://github.com/Znoque/portifolio-profissional",
+		tags: [
+			tech.astro,
+			tech.typescript,
+			tech.tailwind,
+			tech.githubActions,
+			tech.cloudflare,
+		],
+		badge: "Em Produção",
+	},
 	{
 		title: "Recompra",
 		tags: [tech.java, tech.spring, tech.flutter, tech.postgresql, tech.docker],
@@ -175,10 +192,10 @@ export const repositories: Project[] = [
 		tags: [tech.java, tech.spring, tech.junit, tech.postgresql],
 	},
 	{
-		title: "Open Source & Portfólio no GitHub",
+		title: "Projetos Abertos no GitHub",
 		description:
-			"Código-fonte deste portfólio em Astro, utilitários para ambiente Linux/Docker e futuros componentes públicos compartilhados com a comunidade.",
+			"Perfil com meus repositórios públicos, incluindo o código deste portfólio, e espaço para futuros componentes compartilhados com a comunidade.",
 		url: "https://github.com/Znoque?tab=repositories",
-		tags: [tech.git, tech.docker, tech.linux, tech.typescript],
+		tags: [tech.git, tech.astro, tech.typescript, tech.githubActions],
 	},
 ];

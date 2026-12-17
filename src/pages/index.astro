@@ -11,12 +11,12 @@ import { profile, repositories } from "../data/portfolio";
 ---
 
 <Layout title={`${profile.name} — ${profile.role}`} description={profile.tagline}>
-  <!-- Brilho sutil de fundo no topo -->
+  <!-- Brilho de fundo no topo -->
   <div
     aria-hidden="true"
     class="pointer-events-none fixed inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl"
   >
-    <div class="relative left-1/2 -translate-x-1/2 aspect-1155/678 w-144 bg-linear-to-tr from-emerald-500/15 via-teal-500/10 to-transparent opacity-60 dark:opacity-40"></div>
+    <div class="relative left-1/2 -translate-x-1/2 aspect-1155/678 w-160 sm:w-240 bg-radial from-emerald-500/35 via-teal-500/15 to-transparent to-70% opacity-35 dark:opacity-40"></div>
   </div>
 
   <Hero />

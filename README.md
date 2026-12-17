@@ -59,7 +59,7 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
   * Grupos de **Stack & Ferramentas** (*Backend & Integrações*, *Dados & Infraestrutura* e *Frontend & Qualidade*) com ícones do Devicon (`v2.18.0`) e SVGs próprios hospedados localmente em `src/assets/icons/` (coloridos por padrão em dispositivos touch e com destaque no *hover* no desktop).
 * **Carrossel de Projetos (`#projetos`):**
   * Carrossel *center-focus* responsivo com `scroll-snap`, suporte a arraste com mouse/toque, navegação por teclado (`ArrowLeft` / `ArrowRight`) e indicadores em pílula.
-  * Exibição de estágio por badges visuais: **Em Desenvolvimento** (*Recompra*) e **Em Breve** (*Marcador* e *Acervo*).
+  * Exibição de estágio por badges visuais: **Em Produção** (*Portfólio*), **Em Desenvolvimento** (*Recompra*) e **Em Breve** (*Marcador* e *Acervo*).
 * **Código & Repositórios:**
   * Seção dedicada com acesso direto aos projetos públicos no **GitLab** e repositórios no **GitHub**.
 * **Segurança & Navegação:**
