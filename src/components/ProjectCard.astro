@@ -24,7 +24,7 @@ const isInDev = normalizedBadge.includes("desenvolvimento");
 
 const getBadgeStyle = () => {
   if (isInDev) {
-    return "bg-amber-500/15 text-amber-800 dark:text-amber-400 border-amber-500/30 dark:border-amber-500/25";
+    return "bg-stone-100/80 dark:bg-zinc-800/80 text-stone-700 dark:text-zinc-300 border-stone-300/80 dark:border-zinc-700/70";
   }
   if (isUpcoming) {
     return "bg-sky-500/15 text-sky-800 dark:text-sky-400 border-sky-500/30 dark:border-sky-500/25";
@@ -34,9 +34,7 @@ const getBadgeStyle = () => {
 
 const hoverBorderClass = isUpcoming
   ? "hover:border-sky-500/40 dark:hover:border-sky-500/35 focus-visible:border-sky-500/50"
-  : isInDev
-    ? "hover:border-amber-500/40 dark:hover:border-amber-500/35 focus-visible:border-amber-500/50"
-    : "hover:border-emerald-500/40 dark:hover:border-emerald-500/35 focus-visible:border-emerald-500/50";
+  : "hover:border-emerald-500/40 dark:hover:border-emerald-500/35 focus-visible:border-emerald-500/50";
 const variant = isUpcoming ? "upcoming" : isInDev ? "dev" : "active";
 ---
 
@@ -68,7 +66,7 @@ const variant = isUpcoming ? "upcoming" : isInDev ? "dev" : "active";
       {badge && (
         <span class={`max-w-full inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium px-2.5 py-0.5 rounded-full border whitespace-nowrap ${getBadgeStyle()}`}>
           {loading && (
-            <span class={`w-1.5 h-1.5 rounded-full animate-ping shrink-0 ${isUpcoming ? "bg-sky-500" : "bg-amber-500"}`}></span>
+            <span class={`w-1.5 h-1.5 rounded-full animate-ping shrink-0 ${isUpcoming ? "bg-sky-500" : "bg-emerald-500"}`}></span>
           )}
           {badge}
         </span>
@@ -81,12 +79,12 @@ const variant = isUpcoming ? "upcoming" : isInDev ? "dev" : "active";
       </p>
     ) : (
       <div class="my-5 space-y-2">
-        <div class={`w-full h-1.5 rounded-full overflow-hidden ${isUpcoming ? "bg-sky-500/15" : "bg-amber-500/15"}`}>
+        <div class={`w-full h-1.5 rounded-full overflow-hidden ${isUpcoming ? "bg-sky-500/15" : "bg-emerald-500/15"}`}>
           <div
             class={`w-1/3 h-full rounded-full bg-linear-to-r animate-indeterminate ${
               isUpcoming
                 ? "from-sky-500 to-indigo-500"
-                : "from-amber-500 to-orange-500"
+                : "from-emerald-500 to-emerald-400"
             }`}
           ></div>
         </div>
@@ -94,7 +92,7 @@ const variant = isUpcoming ? "upcoming" : isInDev ? "dev" : "active";
           class={`text-xs font-mono ${
             isUpcoming
               ? "text-sky-800/80 dark:text-sky-400/80"
-              : "text-amber-800/80 dark:text-amber-400/80"
+              : "text-emerald-800/80 dark:text-emerald-400/80"
           }`}
         >
           {isUpcoming

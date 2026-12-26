@@ -72,6 +72,21 @@ const imageUrl = new URL(image, Astro.site);
       } else {
         document.documentElement.classList.add("dark");
       }
+
+      const savedFont = localStorage.getItem("a11y-font");
+      if (savedFont === "112" || savedFont === "125") {
+        document.documentElement.setAttribute("data-a11y-font", savedFont);
+      }
+      if (localStorage.getItem("a11y-contrast") === "true") {
+        document.documentElement.setAttribute("data-a11y-contrast", "true");
+      }
+      if (localStorage.getItem("a11y-motion") === "true") {
+        document.documentElement.setAttribute("data-a11y-motion", "true");
+      }
+      const savedAccent = localStorage.getItem("a11y-accent");
+      if (savedAccent && ["teal", "sky", "indigo", "violet", "amber", "orange", "rose"].includes(savedAccent)) {
+        document.documentElement.setAttribute("data-accent", savedAccent);
+      }
     </script>
   </head>
   <body

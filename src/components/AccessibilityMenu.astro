@@ -1,0 +1,214 @@
+---
+// Menu discreto de acessibilidade (tamanho de fonte, alto contraste e redução de movimento)
+---
+
+<div class="relative" id="a11y-wrapper">
+  <button
+    id="a11y-toggle"
+    type="button"
+    aria-label="Opções de acessibilidade"
+    aria-expanded="false"
+    aria-controls="a11y-panel"
+    title="Acessibilidade"
+    class="p-2 rounded-lg bg-[#FFFDF9] dark:bg-zinc-900/90 border border-stone-200/90 dark:border-zinc-800 text-emerald-700 dark:text-emerald-400 hover:border-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition cursor-pointer shrink-0 shadow-2xs dark:shadow-none"
+  >
+    <svg
+      class="w-4 h-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none" />
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M5 9.5h14M12 9.5v4.5m0 0l-3 6m3-6l3 6"
+      />
+    </svg>
+  </button>
+
+  <div
+    id="a11y-panel"
+    role="region"
+    aria-label="Configurações de acessibilidade"
+    class="hidden absolute right-0 mt-2 w-64 p-4 rounded-xl border border-stone-200/90 dark:border-zinc-800 bg-[#FFFDF9] dark:bg-zinc-900 shadow-lg shadow-stone-900/10 dark:shadow-black/50 z-50 text-left"
+  >
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        Acessibilidade
+      </span>
+      <button
+        id="a11y-reset"
+        type="button"
+        class="text-[11px] text-stone-500 dark:text-zinc-400 hover:text-emerald-700 dark:hover:text-emerald-400 underline underline-offset-2 cursor-pointer"
+      >
+        Restaurar
+      </button>
+    </div>
+
+    <div class="space-y-3.5">
+      <div>
+        <span class="block text-xs font-medium text-stone-700 dark:text-zinc-300 mb-1.5">
+          Tamanho do texto
+        </span>
+        <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Tamanho do texto">
+          <button
+            type="button"
+            data-a11y-font-btn="100"
+            class="px-2 py-1.5 rounded-md text-xs font-medium border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8] dark:bg-zinc-800/80 text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
+          >
+            Padrão
+          </button>
+          <button
+            type="button"
+            data-a11y-font-btn="112"
+            class="px-2 py-1.5 rounded-md text-xs font-medium border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8] dark:bg-zinc-800/80 text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
+          >
+            Grande
+          </button>
+          <button
+            type="button"
+            data-a11y-font-btn="125"
+            class="px-2 py-1.5 rounded-md text-xs font-medium border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8] dark:bg-zinc-800/80 text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
+          >
+            Extra
+          </button>
+        </div>
+      </div>
+
+      <button
+        id="a11y-contrast-btn"
+        type="button"
+        aria-pressed="false"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8]/70 dark:bg-zinc-800/60 text-xs font-medium text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
+      >
+        <span>Alto contraste</span>
+        <span data-state class="text-[11px] text-stone-500 dark:text-zinc-400">Desligado</span>
+      </button>
+
+      <button
+        id="a11y-motion-btn"
+        type="button"
+        aria-pressed="false"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8]/70 dark:bg-zinc-800/60 text-xs font-medium text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
+      >
+        <span>Reduzir movimento</span>
+        <span data-state class="text-[11px] text-stone-500 dark:text-zinc-400">Desligado</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const wrapper = document.getElementById("a11y-wrapper");
+  const toggle = document.getElementById("a11y-toggle");
+  const panel = document.getElementById("a11y-panel");
+  const resetBtn = document.getElementById("a11y-reset");
+  const fontBtns = document.querySelectorAll<HTMLButtonElement>("[data-a11y-font-btn]");
+  const contrastBtn = document.getElementById("a11y-contrast-btn");
+  const motionBtn = document.getElementById("a11y-motion-btn");
+
+  const activeFontClasses = [
+    "border-emerald-500/60",
+    "bg-emerald-500/15",
+    "text-emerald-800",
+    "dark:text-emerald-300",
+  ];
+
+  const syncUI = () => {
+    const currentFont = root.getAttribute("data-a11y-font") || "100";
+    fontBtns.forEach((btn) => {
+      const isSelected = btn.getAttribute("data-a11y-font-btn") === currentFont;
+      btn.setAttribute("aria-pressed", String(isSelected));
+      activeFontClasses.forEach((cls) => btn.classList.toggle(cls, isSelected));
+    });
+
+    const syncToggle = (btn: HTMLElement | null, attr: string) => {
+      if (!btn) return;
+      const enabled = root.getAttribute(attr) === "true";
+      btn.setAttribute("aria-pressed", String(enabled));
+      btn.classList.toggle("border-emerald-500/60", enabled);
+      const stateEl = btn.querySelector("[data-state]");
+      if (stateEl) {
+        stateEl.textContent = enabled ? "Ligado" : "Desligado";
+        stateEl.classList.toggle("text-emerald-700", enabled);
+        stateEl.classList.toggle("dark:text-emerald-400", enabled);
+      }
+    };
+
+    syncToggle(contrastBtn, "data-a11y-contrast");
+    syncToggle(motionBtn, "data-a11y-motion");
+  };
+
+  const setOpen = (open: boolean) => {
+    if (!panel || !toggle) return;
+    panel.classList.toggle("hidden", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+
+  toggle?.addEventListener("click", () => {
+    const isHidden = panel?.classList.contains("hidden");
+    setOpen(Boolean(isHidden));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (wrapper && !wrapper.contains(e.target as Node)) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  fontBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const size = btn.getAttribute("data-a11y-font-btn") || "100";
+      if (size === "100") {
+        root.removeAttribute("data-a11y-font");
+        localStorage.removeItem("a11y-font");
+      } else {
+        root.setAttribute("data-a11y-font", size);
+        localStorage.setItem("a11y-font", size);
+      }
+      syncUI();
+    });
+  });
+
+  contrastBtn?.addEventListener("click", () => {
+    const next = root.getAttribute("data-a11y-contrast") !== "true";
+    if (next) {
+      root.setAttribute("data-a11y-contrast", "true");
+      localStorage.setItem("a11y-contrast", "true");
+    } else {
+      root.removeAttribute("data-a11y-contrast");
+      localStorage.removeItem("a11y-contrast");
+    }
+    syncUI();
+  });
+
+  motionBtn?.addEventListener("click", () => {
+    const next = root.getAttribute("data-a11y-motion") !== "true";
+    if (next) {
+      root.setAttribute("data-a11y-motion", "true");
+      localStorage.setItem("a11y-motion", "true");
+    } else {
+      root.removeAttribute("data-a11y-motion");
+      localStorage.removeItem("a11y-motion");
+    }
+    syncUI();
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    root.removeAttribute("data-a11y-font");
+    root.removeAttribute("data-a11y-contrast");
+    root.removeAttribute("data-a11y-motion");
+    localStorage.removeItem("a11y-font");
+    localStorage.removeItem("a11y-contrast");
+    localStorage.removeItem("a11y-motion");
+    syncUI();
+  });
+
+  syncUI();
+</script>

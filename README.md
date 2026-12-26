@@ -57,9 +57,11 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
   * Linha do tempo vertical com histórico profissional (**Quality Internet**, **FLEM** e **SESI**), com destaque para o cargo atual e resumo expansível ao passar o mouse (desktop) ou tocar no card (mobile).
 * **Stack Técnica:**
   * Grupos de **Stack & Ferramentas** (*Backend & Integrações*, *Dados & Infraestrutura* e *Frontend & Qualidade*) com ícones do Devicon (`v2.18.0`) e SVGs próprios hospedados localmente em `src/assets/icons/` (coloridos por padrão em dispositivos touch e com destaque no *hover* no desktop).
+* **Como uso IA (`#ia`):**
+  * Uso de inteligência artificial em projetos pessoais e estudos: planejamento, orquestração de agentes, testes, documentação e revisão.
 * **Carrossel de Projetos (`#projetos`):**
   * Carrossel *center-focus* responsivo com `scroll-snap`, suporte a arraste com mouse/toque, navegação por teclado (`ArrowLeft` / `ArrowRight`) e indicadores em pílula.
-  * Exibição de estágio por badges visuais: **Em Produção** (*Portfólio*), **Em Desenvolvimento** (*Recompra*) e **Em Breve** (*Marcador* e *Acervo*).
+  * Exibição de estágio por badges visuais: **Em Produção** (*Portfólio*) e **Em Desenvolvimento** (*Recompra* e *Zlink*).
 * **Código & Repositórios:**
   * Seção dedicada com acesso direto aos projetos públicos no **GitLab** e repositórios no **GitHub**.
 * **Segurança & Navegação:**
@@ -107,6 +109,7 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
 │   │   ├── SectionHeader.astro     # Título padrão das seções
 │   │   ├── ExperienceTimeline.astro # Linha do tempo de experiência
 │   │   ├── TechStack.astro         # Grupos de stack e ferramentas
+│   │   ├── AiWorkflow.astro        # Como a IA é usada em projetos pessoais e estudos
 │   │   ├── ProjectsCarousel.astro  # Carrossel de aplicações
 │   │   ├── ProjectCard.astro       # Card reutilizável de projetos e repositórios
 │   │   └── BackToTop.astro         # Botão flutuante "voltar ao topo"

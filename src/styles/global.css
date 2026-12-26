@@ -58,7 +58,7 @@
 
 /* Destaque de borda para o card centralizado no carrossel */
 [data-slide][data-active="true"] [data-project-variant="dev"] {
-    border-color: rgb(245 158 11 / 0.4);
+    border-color: color-mix(in srgb, var(--color-emerald-500) 40%, transparent);
 }
 
 [data-slide][data-active="true"] [data-project-variant="upcoming"] {
@@ -66,7 +66,7 @@
 }
 
 [data-slide][data-active="true"] [data-project-variant="active"] {
-    border-color: rgb(16 185 129 / 0.4);
+    border-color: color-mix(in srgb, var(--color-emerald-500) 40%, transparent);
 }
 
 /* Expansão suave do resumo na linha do tempo de experiência */
@@ -82,7 +82,7 @@
 }
 
 .timeline-item[data-open="true"] {
-    border-color: rgb(16 185 129 / 0.4);
+    border-color: color-mix(in srgb, var(--color-emerald-500) 40%, transparent);
 }
 
 .timeline-item[data-open="true"] .timeline-summary {
@@ -115,4 +115,120 @@
         width: 100%;
         opacity: 0.6;
     }
+}
+
+
+/* Preferências de acessibilidade */
+html[data-a11y-motion="true"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+html[data-a11y-font="112"] {
+    font-size: 112.5%;
+}
+
+html[data-a11y-font="125"] {
+    font-size: 125%;
+}
+
+html[data-a11y-contrast="true"] body {
+    color: #1c1917;
+}
+
+html.dark[data-a11y-contrast="true"] body {
+    color: #f4f4f5;
+}
+
+html[data-a11y-contrast="true"] .text-stone-600,
+html[data-a11y-contrast="true"] .text-stone-500 {
+    color: #292524 !important;
+}
+
+html.dark[data-a11y-contrast="true"] .dark\:text-zinc-400,
+html.dark[data-a11y-contrast="true"] .dark\:text-zinc-500 {
+    color: #e4e4e7 !important;
+}
+
+html[data-a11y-contrast="true"] [class*="border-stone-200"] {
+    border-color: rgb(120 113 108 / 0.55) !important;
+}
+
+html.dark[data-a11y-contrast="true"] [class*="border-zinc-800"] {
+    border-color: rgb(161 161 170 / 0.45) !important;
+}
+
+
+/* Paletas de cor primária curadas (sobrescrevem os tokens emerald-* do Tailwind) */
+html[data-accent="sky"] {
+    --color-emerald-200: var(--color-sky-200);
+    --color-emerald-300: var(--color-sky-300);
+    --color-emerald-400: var(--color-sky-400);
+    --color-emerald-500: var(--color-sky-500);
+    --color-emerald-600: var(--color-sky-600);
+    --color-emerald-700: var(--color-sky-700);
+    --color-emerald-800: var(--color-sky-800);
+}
+
+html[data-accent="indigo"] {
+    --color-emerald-200: var(--color-indigo-200);
+    --color-emerald-300: var(--color-indigo-300);
+    --color-emerald-400: var(--color-indigo-400);
+    --color-emerald-500: var(--color-indigo-500);
+    --color-emerald-600: var(--color-indigo-600);
+    --color-emerald-700: var(--color-indigo-700);
+    --color-emerald-800: var(--color-indigo-800);
+}
+
+html[data-accent="amber"] {
+    --color-emerald-200: var(--color-amber-200);
+    --color-emerald-300: var(--color-amber-300);
+    --color-emerald-400: var(--color-amber-400);
+    --color-emerald-500: var(--color-amber-500);
+    --color-emerald-600: var(--color-amber-600);
+    --color-emerald-700: var(--color-amber-700);
+    --color-emerald-800: var(--color-amber-800);
+}
+
+html[data-accent="rose"] {
+    --color-emerald-200: var(--color-rose-200);
+    --color-emerald-300: var(--color-rose-300);
+    --color-emerald-400: var(--color-rose-400);
+    --color-emerald-500: var(--color-rose-500);
+    --color-emerald-600: var(--color-rose-600);
+    --color-emerald-700: var(--color-rose-700);
+    --color-emerald-800: var(--color-rose-800);
+}
+
+
+html[data-accent="teal"] {
+    --color-emerald-200: var(--color-teal-200);
+    --color-emerald-300: var(--color-teal-300);
+    --color-emerald-400: var(--color-teal-400);
+    --color-emerald-500: var(--color-teal-500);
+    --color-emerald-600: var(--color-teal-600);
+    --color-emerald-700: var(--color-teal-700);
+    --color-emerald-800: var(--color-teal-800);
+}
+
+html[data-accent="violet"] {
+    --color-emerald-200: var(--color-violet-200);
+    --color-emerald-300: var(--color-violet-300);
+    --color-emerald-400: var(--color-violet-400);
+    --color-emerald-500: var(--color-violet-500);
+    --color-emerald-600: var(--color-violet-600);
+    --color-emerald-700: var(--color-violet-700);
+    --color-emerald-800: var(--color-violet-800);
+}
+
+html[data-accent="orange"] {
+    --color-emerald-200: var(--color-orange-200);
+    --color-emerald-300: var(--color-orange-300);
+    --color-emerald-400: var(--color-orange-400);
+    --color-emerald-500: var(--color-orange-500);
+    --color-emerald-600: var(--color-orange-600);
+    --color-emerald-700: var(--color-orange-700);
+    --color-emerald-800: var(--color-orange-800);
 }

@@ -3,25 +3,91 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
-  title="Página não encontrada — Enoque Teixeira Barbosa"
+  title="404 · Rota não encontrada — Enoque Teixeira Barbosa"
   description="O endereço acessado não existe ou foi movido."
   noindex
 >
-  <main class="min-h-[60vh] flex flex-col items-center justify-center text-center">
-    <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mb-3">
-      Erro 404
-    </p>
-    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 dark:text-zinc-100 mb-4">
-      Página não encontrada
+  <!-- Brilho sutil de fundo -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl"
+  >
+    <div class="relative left-1/2 -translate-x-1/2 aspect-1155/678 w-160 bg-linear-to-tr from-emerald-500/20 via-teal-500/10 to-transparent opacity-60 dark:opacity-35"></div>
+  </div>
+
+  <main class="min-h-[68vh] flex flex-col items-center justify-center text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFDF9] dark:bg-zinc-900/90 border border-stone-200/90 dark:border-zinc-800 text-xs font-mono text-emerald-700 dark:text-emerald-400 mb-6 shadow-2xs dark:shadow-none">
+      <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+      <span>HTTP 404 · NOT_FOUND</span>
+    </div>
+
+    <h1 class="text-5xl md:text-6xl font-bold tracking-tight text-stone-900 dark:text-zinc-100 mb-3">
+      404
     </h1>
-    <p class="text-stone-600 dark:text-zinc-400 leading-relaxed max-w-md mb-8">
-      O endereço acessado não existe ou foi movido.
+    <p class="text-lg md:text-xl font-semibold text-stone-800 dark:text-zinc-200 mb-2">
+      Essa rota não existe por aqui
     </p>
-    <a
-      href="/"
-      class="inline-flex items-center px-4 py-2 rounded-lg bg-[#FFFDF9] dark:bg-zinc-900/90 text-emerald-800 dark:text-emerald-400 border border-stone-200/90 dark:border-zinc-800 hover:border-emerald-500/40 hover:bg-emerald-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 font-medium text-sm transition-all duration-300 shadow-2xs dark:shadow-none"
-    >
-      Voltar para o início
-    </a>
+    <p class="text-sm md:text-base text-stone-600 dark:text-zinc-400 leading-relaxed max-w-md mb-8">
+      O endereço pode ter sido movido, digitado com algum caractere extra ou nunca ter sido publicado.
+    </p>
+
+    <!-- Mini terminal interativo estilo log de API -->
+    <div class="w-full max-w-md rounded-xl border border-stone-200/90 dark:border-zinc-800/80 bg-[#FFFDF9] dark:bg-zinc-900/60 text-left overflow-hidden shadow-2xs dark:shadow-none mb-8">
+      <div class="flex items-center justify-between px-4 py-2.5 border-b border-stone-200/80 dark:border-zinc-800/80 bg-[#F3EFE8]/60 dark:bg-zinc-900/90">
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-zinc-700"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-zinc-700"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-zinc-700"></span>
+        </div>
+        <span class="text-[11px] font-mono text-stone-500 dark:text-zinc-400">
+          znoque.com.br · router
+        </span>
+      </div>
+      <div class="p-4 font-mono text-xs sm:text-sm space-y-1.5 text-stone-700 dark:text-zinc-300">
+        <p class="truncate">
+          <span class="text-emerald-700 dark:text-emerald-400">$</span> GET{" "}
+          <span id="not-found-path" class="text-stone-900 dark:text-zinc-100 font-medium">/rota-desconhecida</span>
+        </p>
+        <p class="text-amber-700 dark:text-amber-400">
+          → 404 Not Found: nenhum endpoint mapeado.
+        </p>
+        <p class="text-stone-500 dark:text-zinc-400">
+          → Sugestão: retornar para <span class="text-emerald-700 dark:text-emerald-400">/</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 font-medium text-sm transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Voltar para o início</span>
+      </a>
+
+      <a
+        href="/#experiencia"
+        class="inline-flex items-center px-3.5 py-2 rounded-lg bg-[#FFFDF9] dark:bg-zinc-900/90 text-stone-700 dark:text-zinc-300 border border-stone-200/90 dark:border-zinc-800 hover:border-emerald-500/40 hover:text-emerald-700 dark:hover:text-emerald-400 font-medium text-sm transition-colors"
+      >
+        Experiência
+      </a>
+
+      <a
+        href="/#projetos"
+        class="inline-flex items-center px-3.5 py-2 rounded-lg bg-[#FFFDF9] dark:bg-zinc-900/90 text-stone-700 dark:text-zinc-300 border border-stone-200/90 dark:border-zinc-800 hover:border-emerald-500/40 hover:text-emerald-700 dark:hover:text-emerald-400 font-medium text-sm transition-colors"
+      >
+        Projetos
+      </a>
+    </div>
   </main>
 </Layout>
+
+<script>
+  const pathEl = document.getElementById("not-found-path");
+  if (pathEl && window.location.pathname) {
+    pathEl.textContent = window.location.pathname;
+  }
+</script>

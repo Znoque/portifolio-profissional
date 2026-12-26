@@ -62,6 +62,22 @@ import { experience } from "../data/portfolio";
               <p class="text-xs sm:text-sm text-stone-600 dark:text-zinc-400 leading-relaxed">
                 {item.summary}
               </p>
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-stone-600 dark:text-zinc-400 leading-relaxed">
+                {item.highlights.map((highlight) => (
+                  <li class="flex gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class="mt-[0.6em] w-1 h-1 rounded-full bg-emerald-500 shrink-0"
+                    />
+                    <span>
+                      <strong class="font-semibold text-stone-800 dark:text-zinc-200">
+                        {highlight.area}:
+                      </strong>{" "}
+                      {highlight.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

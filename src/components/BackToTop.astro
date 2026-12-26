@@ -7,7 +7,7 @@
   type="button"
   aria-label="Voltar ao topo"
   title="Voltar ao topo"
-  class="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-[#FFFDF9] dark:bg-zinc-900 text-emerald-700 dark:text-emerald-400 border border-stone-200/90 dark:border-zinc-800 shadow-lg hover:scale-105 hover:border-emerald-500/50 hover:bg-emerald-500/10 opacity-0 pointer-events-none translate-y-2 transition-all duration-300 cursor-pointer"
+  class="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-[#FFFDF9] dark:bg-zinc-900 text-emerald-700 dark:text-emerald-400 border border-stone-200/90 dark:border-zinc-800 shadow-lg hover:scale-105 hover:border-emerald-500/50 hover:bg-emerald-500/10 opacity-0 pointer-events-none translate-y-2 -rotate-180 transition-all duration-300 cursor-pointer"
 >
   <svg
     class="w-5 h-5"
@@ -23,14 +23,12 @@
 
 <script>
   const button = document.getElementById("back-to-top");
-  const hiddenClasses = ["opacity-0", "pointer-events-none", "translate-y-2"];
+  const hiddenClasses = ["opacity-0", "pointer-events-none", "translate-y-2", "-rotate-180"];
 
   const update = () => {
     if (!button) return;
     const hidden = window.scrollY <= 250;
-    button.classList.toggle(hiddenClasses[0], hidden);
-    button.classList.toggle(hiddenClasses[1], hidden);
-    button.classList.toggle(hiddenClasses[2], hidden);
+    hiddenClasses.forEach((cls) => button.classList.toggle(cls, hidden));
     // Fora da ordem de tabulação enquanto invisível
     button.tabIndex = hidden ? -1 : 0;
   };

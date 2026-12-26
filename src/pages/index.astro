@@ -4,13 +4,14 @@ import Hero from "../components/Hero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import ExperienceTimeline from "../components/ExperienceTimeline.astro";
 import TechStack from "../components/TechStack.astro";
+import AiWorkflow from "../components/AiWorkflow.astro";
 import ProjectsCarousel from "../components/ProjectsCarousel.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import BackToTop from "../components/BackToTop.astro";
 import { profile, repositories } from "../data/portfolio";
 ---
 
-<Layout title={`${profile.name} — ${profile.role}`} description={profile.tagline}>
+<Layout title={`${profile.name} — ${profile.role}`} description={profile.seoDescription}>
   <!-- Brilho de fundo no topo -->
   <div
     aria-hidden="true"
@@ -26,16 +27,22 @@ import { profile, repositories } from "../data/portfolio";
       <SectionHeader title="Sobre" />
       <div class="space-y-4 text-stone-700 dark:text-zinc-300 leading-relaxed text-sm md:text-base">
         <p>
-          Sou Bacharel em Sistemas de Informação e pós-graduando em Segurança da
-          Informação e em Direito Digital, com foco em arquitetura backend,
-          qualidade de código e evolução contínua de sistemas corporativos de
-          missão crítica.
+          Sou Bacharel em Sistemas de Informação e curso duas pós-graduações:
+          Segurança da Informação e Direito Digital. Escolhi essa combinação
+          porque, diante do aumento de vazamentos de dados e da rápida evolução
+          da inteligência artificial, segurança e privacidade precisam fazer
+          parte do software desde a concepção.
         </p>
         <p>
-          Atuo da análise de requisitos à entrega em produção seguindo boas
-          práticas de engenharia de software (Clean Code, modelagem de dados e
-          metodologias ágeis como Scrum), sempre priorizando confiabilidade,
-          segurança e automação de processos e testes.
+          Atuo de ponta a ponta no ciclo de desenvolvimento — do alinhamento de
+          requisitos com o negócio à implementação, testes automatizados,
+          implantação e evolução contínua em produção.
+        </p>
+        <p>
+          Meu objetivo é unir engenharia de software, segurança e conformidade
+          (LGPD, GDPR e boas práticas baseadas em normas ISO) para entregar
+          sistemas robustos, seguros e sustentáveis, seja em times corporativos
+          ou em projetos sob demanda.
         </p>
       </div>
     </section>
@@ -43,6 +50,8 @@ import { profile, repositories } from "../data/portfolio";
     <ExperienceTimeline />
 
     <TechStack />
+
+    <AiWorkflow />
 
     <ProjectsCarousel />
 
