@@ -1,4 +1,4 @@
-# Portfólio Profissional — Enoque Teixeira Barbosa
+﻿# Portfólio Profissional — Enoque Teixeira Barbosa
 
 [![Site](https://img.shields.io/badge/Site-znoque.com.br-10B981?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://znoque.com.br)
 [![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
@@ -17,19 +17,22 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
       <th align="center">Tema Escuro (Desktop)</th>
       <th align="center">Tema Claro (Desktop)</th>
       <th align="center">Responsivo (Mobile)</th>
-      <th align="center">P�gina 404</th>
+      <th align="center">Página 404</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td align="center" valign="top">
-        <img src=".github/assets/preview-dark.webp" alt="Prévia do portfólio no tema escuro (Desktop)" width="300" />
+        <img src=".github/assets/preview-dark.png" alt="Prévia do portfólio no tema escuro (Desktop)" width="250" />
       </td>
       <td align="center" valign="top">
-        <img src=".github/assets/preview-light.webp" alt="Prévia do portfólio no tema claro (Desktop)" width="300" />
+        <img src=".github/assets/preview-light.png" alt="Prévia do portfólio no tema claro (Desktop)" width="250" />
       </td>
       <td align="center" valign="top">
-        <img src=".github/assets/preview-mobile.webp" alt="Prévia do portfólio em dispositivo móvel" width="215" />
+        <img src=".github/assets/preview-mobile.png" alt="Prévia do portfólio em dispositivo móvel" width="180" />
+      </td>
+      <td align="center" valign="top">
+        <img src=".github/assets/preview-404.png" alt="Prévia da página 404 personalizada" width="250" />
       </td>
     </tr>
   </tbody>
@@ -113,6 +116,9 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
 │   │   ├── AiWorkflow.astro        # Como a IA é usada em projetos pessoais e estudos
 │   │   ├── ProjectsCarousel.astro  # Carrossel de aplicações
 │   │   ├── ProjectCard.astro       # Card reutilizável de projetos e repositórios
+│   │   ├── AccentPicker.astro      # Seletor de cor de destaque (8 paletas)
+│   │   ├── AccessibilityMenu.astro # Menu de acessibilidade (fonte, contraste, movimento)
+│   │   ├── SectionNav.astro        # Régua lateral de navegação entre seções
 │   │   └── BackToTop.astro         # Botão flutuante "voltar ao topo"
 │   ├── data/
 │   │   └── portfolio.ts            # Conteúdo: perfil, experiência, stack, projetos e repositórios
