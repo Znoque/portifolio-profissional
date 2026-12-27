@@ -17,6 +17,7 @@ Código-fonte do meu portfólio pessoal e currículo interativo, disponível em 
       <th align="center">Tema Escuro (Desktop)</th>
       <th align="center">Tema Claro (Desktop)</th>
       <th align="center">Responsivo (Mobile)</th>
+      <th align="center">P�gina 404</th>
     </tr>
   </thead>
   <tbody>

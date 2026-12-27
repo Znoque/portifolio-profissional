@@ -8,6 +8,7 @@ import AiWorkflow from "../components/AiWorkflow.astro";
 import ProjectsCarousel from "../components/ProjectsCarousel.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import BackToTop from "../components/BackToTop.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { profile, repositories } from "../data/portfolio";
 ---
 
@@ -23,7 +24,7 @@ import { profile, repositories } from "../data/portfolio";
   <Hero />
 
   <main class="space-y-16">
-    <section>
+    <section id="sobre">
       <SectionHeader title="Sobre" />
       <div class="space-y-4 text-stone-700 dark:text-zinc-300 leading-relaxed text-sm md:text-base">
         <p>
@@ -55,7 +56,7 @@ import { profile, repositories } from "../data/portfolio";
 
     <ProjectsCarousel />
 
-    <section>
+    <section id="repositorios">
       <SectionHeader title="Código & Repositórios" aside="GitLab & GitHub" />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {repositories.map((project) => <ProjectCard {...project} />)}
@@ -68,5 +69,6 @@ import { profile, repositories } from "../data/portfolio";
     <p>{profile.email}</p>
   </footer>
 
+  <SectionNav />
   <BackToTop />
 </Layout>
