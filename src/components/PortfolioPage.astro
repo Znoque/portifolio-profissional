@@ -1,0 +1,70 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "./Hero.astro";
+import SectionHeader from "./SectionHeader.astro";
+import ExperienceTimeline from "./ExperienceTimeline.astro";
+import TechStack from "./TechStack.astro";
+import AiWorkflow from "./AiWorkflow.astro";
+import ProjectsCarousel from "./ProjectsCarousel.astro";
+import ProjectCard from "./ProjectCard.astro";
+import BackToTop from "./BackToTop.astro";
+import SectionNav from "./SectionNav.astro";
+import { profile } from "../data/portfolio";
+import { translations, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pt-br" } = Astro.props;
+const t = translations[locale];
+---
+
+<Layout
+  title={t.title}
+  description={t.seoDescription}
+  lang={t.htmlLang}
+  ogLocale={t.ogLocale}
+>
+  <!-- Brilho de fundo no topo -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl"
+  >
+    <div class="relative left-1/2 -translate-x-1/2 aspect-1155/678 w-160 bg-linear-to-tr from-emerald-500/25 via-teal-500/15 to-transparent opacity-70 dark:opacity-50"></div>
+  </div>
+
+  <Hero locale={locale} />
+
+  <main class="space-y-16">
+    <section id="sobre">
+      <SectionHeader title={t.sections.about} />
+      <div class="space-y-4 text-stone-700 dark:text-zinc-300 leading-relaxed text-sm md:text-base">
+        {t.aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <ExperienceTimeline locale={locale} />
+
+    <TechStack locale={locale} />
+
+    <AiWorkflow locale={locale} />
+
+    <ProjectsCarousel locale={locale} />
+
+    <section id="repositorios">
+      <SectionHeader title={t.sections.repositories} aside={t.sections.repositoriesAside} />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {t.repositories.map((project) => <ProjectCard {...project} />)}
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-20 pt-8 border-t border-stone-200/90 dark:border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+    <p>© {new Date().getFullYear()} {profile.name}</p>
+    <p>{profile.email}</p>
+  </footer>
+
+  <SectionNav locale={locale} />
+  <BackToTop />
+</Layout>

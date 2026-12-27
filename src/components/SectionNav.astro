@@ -1,17 +1,17 @@
 ---
-// Régua lateral discreta para navegação rápida entre seções no desktop (lg+)
-const sections = [
-  { id: "sobre", label: "Sobre" },
-  { id: "experiencia", label: "Experiência" },
-  { id: "stack", label: "Stack" },
-  { id: "ia", label: "Como uso IA" },
-  { id: "projetos", label: "Projetos" },
-  { id: "repositorios", label: "Repositórios" },
-];
+import { translations, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pt-br" } = Astro.props;
+const t = translations[locale];
+const sections = t.nav.items;
 ---
 
 <nav
-  aria-label="Navegação por seções"
+  aria-label={t.nav.ariaLabel}
   class="flex fixed right-2 sm:right-4 xl:right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-2.5"
 >
   {

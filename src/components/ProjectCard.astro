@@ -11,16 +11,27 @@ interface Props {
   tags: (string | TechItem)[];
   badge?: string;
   loading?: boolean;
+  inDevText?: string;
+  upcomingText?: string;
 }
 
-const { title, description, url, tags, badge, loading = false } = Astro.props;
+const {
+  title,
+  description,
+  url,
+  tags,
+  badge,
+  loading = false,
+  inDevText = "Construindo arquitetura e funcionalidades...",
+  upcomingText = "Planejamento e modelagem inicial...",
+} = Astro.props;
 
 const hasExternalUrl = Boolean(url && url.startsWith("http"));
 const Tag = hasExternalUrl ? "a" : "article";
 
 const normalizedBadge = badge?.toLowerCase() ?? "";
-const isUpcoming = normalizedBadge.includes("breve");
-const isInDev = normalizedBadge.includes("desenvolvimento");
+const isUpcoming = normalizedBadge.includes("breve") || normalizedBadge.includes("soon") || normalizedBadge.includes("próximamente");
+const isInDev = normalizedBadge.includes("desenvolvimento") || normalizedBadge.includes("development") || normalizedBadge.includes("desarrollo");
 
 const getBadgeStyle = () => {
   if (isInDev) {
@@ -95,9 +106,7 @@ const variant = isUpcoming ? "upcoming" : isInDev ? "dev" : "active";
               : "text-emerald-800/80 dark:text-emerald-400/80"
           }`}
         >
-          {isUpcoming
-            ? "Planejamento e modelagem inicial..."
-            : "Construindo arquitetura e funcionalidades..."}
+          {isUpcoming ? upcomingText : inDevText}
         </p>
       </div>
     )}

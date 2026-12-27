@@ -1,4 +1,13 @@
 ---
+import { translations, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pt-br" } = Astro.props;
+const t = translations[locale];
+
 // Seletor discreto de cor primária com paletas curadas
 const accents = [
   { id: "emerald", label: "Esmeralda (Padrão)", swatch: "#10b981" },
@@ -16,10 +25,10 @@ const accents = [
   <button
     id="accent-toggle"
     type="button"
-    aria-label="Escolher cor de destaque"
+    aria-label={t.controls.accentAria}
     aria-expanded="false"
     aria-controls="accent-panel"
-    title="Cor de destaque"
+    title={t.controls.accentTitle}
     class="p-2 rounded-lg bg-[#FFFDF9] dark:bg-zinc-900/90 border border-stone-200/90 dark:border-zinc-800 text-emerald-700 dark:text-emerald-400 hover:border-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition cursor-pointer shrink-0 shadow-2xs dark:shadow-none"
   >
     <svg
@@ -49,7 +58,7 @@ const accents = [
     class="hidden absolute right-0 mt-2 w-52 p-3.5 rounded-xl border border-stone-200/90 dark:border-zinc-800 bg-[#FFFDF9] dark:bg-zinc-900 shadow-lg shadow-stone-900/10 dark:shadow-black/50 z-50 text-left"
   >
     <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2.5">
-      Cor de destaque
+      {t.controls.accentTitle}
     </span>
 
     <div class="grid grid-cols-4 gap-2.5 place-items-center" role="group" aria-label="Paletas disponíveis">

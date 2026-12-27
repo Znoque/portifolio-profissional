@@ -1,17 +1,25 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
 import { stack } from "../data/portfolio";
+import { translations, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pt-br" } = Astro.props;
+const t = translations[locale];
 ---
 
 <section id="stack">
-  <SectionHeader title="Stack & Ferramentas" />
+  <SectionHeader title={t.sections.stack} />
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     {
       stack.map((group) => (
         <div class="group p-5 rounded-xl border border-stone-200/90 dark:border-zinc-800/80 bg-[#FFFDF9] dark:bg-zinc-900/40 hover:bg-[#FFFDF9] dark:hover:bg-zinc-900/90 hover:border-emerald-500/40 dark:hover:border-emerald-500/35 active:border-emerald-500/40 dark:active:border-emerald-500/35 focus-within:border-emerald-500/40 hover:scale-[1.018] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5 dark:hover:shadow-black/40 transform-gpu transition-all duration-300 ease-out shadow-2xs dark:shadow-none">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-4">
-            {group.category}
+            {t.stackCategories[group.category] ?? group.category}
           </h3>
           <div class="flex flex-wrap gap-2">
             {group.items.map((item) => (

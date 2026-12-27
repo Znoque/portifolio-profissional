@@ -1,15 +1,22 @@
 ---
-// Menu discreto de acessibilidade (tamanho de fonte, alto contraste e redução de movimento)
+import { translations, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pt-br" } = Astro.props;
+const t = translations[locale];
 ---
 
 <div class="relative" id="a11y-wrapper">
   <button
     id="a11y-toggle"
     type="button"
-    aria-label="Opções de acessibilidade"
+    aria-label={t.controls.a11yAria}
     aria-expanded="false"
     aria-controls="a11y-panel"
-    title="Acessibilidade"
+    title={t.controls.a11yTitle}
     class="p-2 rounded-lg bg-[#FFFDF9] dark:bg-zinc-900/90 border border-stone-200/90 dark:border-zinc-800 text-emerald-700 dark:text-emerald-400 hover:border-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition cursor-pointer shrink-0 shadow-2xs dark:shadow-none"
   >
     <svg
@@ -32,48 +39,50 @@
   <div
     id="a11y-panel"
     role="region"
-    aria-label="Configurações de acessibilidade"
+    aria-label={t.controls.a11yTitle}
+    data-on-label={t.controls.on}
+    data-off-label={t.controls.off}
     class="hidden absolute right-0 mt-2 w-64 p-4 rounded-xl border border-stone-200/90 dark:border-zinc-800 bg-[#FFFDF9] dark:bg-zinc-900 shadow-lg shadow-stone-900/10 dark:shadow-black/50 z-50 text-left"
   >
     <div class="flex items-center justify-between mb-3">
       <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-        Acessibilidade
+        {t.controls.a11yTitle}
       </span>
       <button
         id="a11y-reset"
         type="button"
         class="text-[11px] text-stone-500 dark:text-zinc-400 hover:text-emerald-700 dark:hover:text-emerald-400 underline underline-offset-2 cursor-pointer"
       >
-        Restaurar
+        {t.controls.a11yReset}
       </button>
     </div>
 
     <div class="space-y-3.5">
       <div>
         <span class="block text-xs font-medium text-stone-700 dark:text-zinc-300 mb-1.5">
-          Tamanho do texto
+          {t.controls.a11yFontSize}
         </span>
-        <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Tamanho do texto">
+        <div class="grid grid-cols-3 gap-1.5" role="group" aria-label={t.controls.a11yFontSize}>
           <button
             type="button"
             data-a11y-font-btn="100"
             class="px-2 py-1.5 rounded-md text-xs font-medium border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8] dark:bg-zinc-800/80 text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
           >
-            Padrão
+            {t.controls.a11yFontDefault}
           </button>
           <button
             type="button"
             data-a11y-font-btn="112"
             class="px-2 py-1.5 rounded-md text-xs font-medium border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8] dark:bg-zinc-800/80 text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
           >
-            Grande
+            {t.controls.a11yFontLarge}
           </button>
           <button
             type="button"
             data-a11y-font-btn="125"
             class="px-2 py-1.5 rounded-md text-xs font-medium border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8] dark:bg-zinc-800/80 text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
           >
-            Extra
+            {t.controls.a11yFontExtra}
           </button>
         </div>
       </div>
@@ -84,8 +93,8 @@
         aria-pressed="false"
         class="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8]/70 dark:bg-zinc-800/60 text-xs font-medium text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
       >
-        <span>Alto contraste</span>
-        <span data-state class="text-[11px] text-stone-500 dark:text-zinc-400">Desligado</span>
+        <span>{t.controls.a11yContrast}</span>
+        <span data-state class="text-[11px] text-stone-500 dark:text-zinc-400">{t.controls.off}</span>
       </button>
 
       <button
@@ -94,8 +103,8 @@
         aria-pressed="false"
         class="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-stone-200/80 dark:border-zinc-700/60 bg-[#F3EFE8]/70 dark:bg-zinc-800/60 text-xs font-medium text-stone-700 dark:text-zinc-300 hover:border-emerald-500/40 transition cursor-pointer"
       >
-        <span>Reduzir movimento</span>
-        <span data-state class="text-[11px] text-stone-500 dark:text-zinc-400">Desligado</span>
+        <span>{t.controls.a11yMotion}</span>
+        <span data-state class="text-[11px] text-stone-500 dark:text-zinc-400">{t.controls.off}</span>
       </button>
     </div>
   </div>
@@ -133,7 +142,9 @@
       btn.classList.toggle("border-emerald-500/60", enabled);
       const stateEl = btn.querySelector("[data-state]");
       if (stateEl) {
-        stateEl.textContent = enabled ? "Ligado" : "Desligado";
+        const onLabel = panel?.getAttribute("data-on-label") || "Ligado";
+        const offLabel = panel?.getAttribute("data-off-label") || "Desligado";
+        stateEl.textContent = enabled ? onLabel : offLabel;
         stateEl.classList.toggle("text-emerald-700", enabled);
         stateEl.classList.toggle("dark:text-emerald-400", enabled);
       }

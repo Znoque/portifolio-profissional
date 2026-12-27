@@ -1,14 +1,21 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
-import { experience } from "../data/portfolio";
+import { translations, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pt-br" } = Astro.props;
+const t = translations[locale];
 ---
 
 <section id="experiencia">
-  <SectionHeader title="Experiência" />
+  <SectionHeader title={t.sections.experience} />
 
   <div class="relative border-l border-stone-200/90 dark:border-zinc-800/80 ml-1 pl-6 space-y-4">
     {
-      experience.map((item, index) => (
+      t.experience.map((item, index) => (
         <div
           data-timeline-item
           data-open="false"
