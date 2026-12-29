@@ -70,6 +70,20 @@ const sections = t.nav.items;
     );
 
     targets.forEach((target) => observer.observe(target));
+
+    // Garante que a última seção fique ativa ao rolar até o fim da página
+    const checkBottom = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        const last = targets[targets.length - 1];
+        if (last?.id) setActive(last.id);
+      }
+    };
+
+    window.addEventListener("scroll", checkBottom, { passive: true });
+    checkBottom();
   }
 
   // No mobile/touch, segurar o marcador exibe o título da seção

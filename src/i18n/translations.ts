@@ -225,9 +225,9 @@ export const translations: Record<Locale, Translation> = {
       {
         title: "Zlink",
         description:
-          "Gerenciador de links e favoritos com categorias, tags, importação/exportação via HTML (compatível com navegadores) e login social via Google ou Facebook.",
+          "Gerenciador de links e favoritos com categorias, tags, importação/exportação via HTML (compatível com navegadores) e login social via Google.",
         url: "https://link.znoque.com.br",
-        tags: [tech.java, tech.spring, tech.angular, tech.tailwind, tech.mongodb],
+        tags: [tech.java, tech.spring, tech.angular, tech.tailwind, tech.mongodb, tech.docker, tech.caddy, tech.cloudflare],
         badge: "Em Produção",
       },
       {
@@ -438,9 +438,9 @@ export const translations: Record<Locale, Translation> = {
       {
         title: "Zlink",
         description:
-          "Link and bookmark manager with favorites, categories, tags, HTML import/export (browser-compatible), and social login via Google or Facebook.",
+          "Link and bookmark manager with favorites, categories, tags, HTML import/export (browser-compatible), and social login via Google.",
         url: "https://link.znoque.com.br",
-        tags: [tech.java, tech.spring, tech.angular, tech.tailwind, tech.mongodb],
+        tags: [tech.java, tech.spring, tech.angular, tech.tailwind, tech.mongodb, tech.docker, tech.caddy, tech.cloudflare],
         badge: "In Production",
       },
       {
@@ -651,9 +651,9 @@ export const translations: Record<Locale, Translation> = {
       {
         title: "Zlink",
         description:
-          "Gestor de enlaces y favoritos con categorías, etiquetas, importación/exportación en HTML (compatible con navegadores) e inicio de sesión social con Google o Facebook.",
+          "Gestor de enlaces y favoritos con categorías, etiquetas, importación/exportación en HTML (compatible con navegadores) e inicio de sesión social con Google.",
         url: "https://link.znoque.com.br",
-        tags: [tech.java, tech.spring, tech.angular, tech.tailwind, tech.mongodb],
+        tags: [tech.java, tech.spring, tech.angular, tech.tailwind, tech.mongodb, tech.docker, tech.caddy, tech.cloudflare],
         badge: "En Producción",
       },
       {
